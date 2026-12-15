@@ -96,7 +96,7 @@ export default function Auth({
         <footer>
           <span>Client · Assistant · Admin</span>
           <span title={buildLabel}>
-            NexusVA Test Version 1.3.4.9 · {versionLabel}
+            NexusVA Test Version 1.3.4.10 · {versionLabel}
           </span>
         </footer>
       </div>

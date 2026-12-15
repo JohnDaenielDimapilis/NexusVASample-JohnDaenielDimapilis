@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -24,7 +24,10 @@ import type { TimeTracking } from "./use-time-tracking";
 import type { Ticket, Workspace } from "./types";
 import { localDay } from "./operations";
 import { mode } from "./data";
+import { DashboardActivity, DashboardClients } from "./DashboardInsights";
+import { scopeDashboard } from "./dashboard-insights";
 import "./owner-dashboard.css";
+import "./portfolio-dashboard.css";
 
 type Selection = { preset: Preset; range: ReportRange };
 type Detail = {
@@ -56,7 +59,7 @@ function initialSelection(): Selection {
   } catch {
     /* A blocked or expired preference does not prevent opening the dashboard. */
   }
-  return { preset: "month", range: presetRange("month") };
+  return { preset: "monthToDate", range: presetRange("monthToDate") };
 }
 const formatDay = (value: string) =>
   new Date(value + "T12:00:00").toLocaleDateString("en-US", {
@@ -107,7 +110,33 @@ export function OwnerDashboard({
   const [detail, setDetail] = useState<Detail>(null);
   const [now, setNow] = useState(() => new Date());
   const [exported, setExported] = useState("");
-  useEffect(() => { if (!exported) return; const timer = window.setTimeout(() => setExported(""), 5500); return () => window.clearTimeout(timer); }, [exported]);
+  const [clientId, setClientId] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const clientOptions = useMemo(() => {
+    const ids = new Set(state.tickets.map((t) => t.clientId));
+    return [...ids]
+      .map((id) => {
+        const p = state.profiles.find((p) => p.id === id);
+        return { id, name: p?.company || p?.name || "Unknown client" };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [state]);
+  const clientName =
+    clientOptions.find((c) => c.id === clientId)?.name || "All clients";
+  const chooseClient = (id: string) => {
+    setClientId(id);
+    setDetail(null);
+    setExported("");
+  };
+  const scoped = useMemo(
+    () => scopeDashboard(state, tracking.store, clientId),
+    [state, tracking.store, clientId],
+  );
+  useEffect(() => {
+    if (!exported) return;
+    const timer = window.setTimeout(() => setExported(""), 5500);
+    return () => window.clearTimeout(timer);
+  }, [exported]);
   const closeDetail = useCallback(() => setDetail(null), []);
   const closeDates = useCallback(() => {
     setCustom(false);
@@ -130,19 +159,19 @@ export function OwnerDashboard({
     }
   }, [selection]);
   const report = useMemo(
-    () => buildOwnerReport(state, tracking.store, selection.range, now),
-    [state, tracking.store, selection.range, now],
+    () => buildOwnerReport(scoped.state, scoped.store, selection.range, now),
+    [scoped, selection.range, now],
   );
   const priorRange = comparisonRange(selection.range, selection.preset);
   const previous = useMemo(
     () =>
       buildOwnerReport(
-        state,
-        tracking.store,
+        scoped.state,
+        scoped.store,
         comparisonRange(selection.range, selection.preset),
         now,
       ),
-    [state, tracking.store, selection.range, selection.preset, now],
+    [scoped, selection.range, selection.preset, now],
   );
   const person = (id: string | null) => state.profiles.find((p) => p.id === id);
   const error = custom ? rangeError(draft) : "";
@@ -164,14 +193,22 @@ export function OwnerDashboard({
   };
   const exportReport = () => {
     const url = URL.createObjectURL(
-      new Blob([reportCsv(report)], { type: "text/csv;charset=utf-8" }),
+      new Blob([reportCsv(report, clientName)], {
+        type: "text/csv;charset=utf-8",
+      }),
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `NexusVA-owner-${selection.range.start}-to-${selection.range.end}.csv`;
+    link.download = `NexusVA-owner-${clientId ? "client-" : "all-"}${selection.range.start}-to-${selection.range.end}.csv`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setExported("Report downloaded for " + rangeLabel(selection.range) + ".");
+    setExported(
+      "Report downloaded for " +
+        clientName +
+        " · " +
+        rangeLabel(selection.range) +
+        ".",
+    );
   };
   const showTickets = (
     tickets: Ticket[],
@@ -466,11 +503,13 @@ export function OwnerDashboard({
     );
   }
   return (
-    <div className="owner-dashboard">
+    <div className="owner-dashboard portfolio-dashboard">
       <div className="owner-heading">
         <div>
-          <h1>Business overview</h1>
-          <p>Business health and decisions that need you.</p>
+          <h1 ref={heading} tabIndex={-1}>
+            Business overview
+          </h1>
+          <p>Follow delivery performance. Focus on the work that needs you.</p>
         </div>
         <span className="owner-mode">
           {mode === "demo" ? "Demo workspace" : "Connected workspace"}
@@ -478,6 +517,21 @@ export function OwnerDashboard({
       </div>
       <section className="owner-filters" aria-label="Dashboard date filters">
         <div className="owner-filter-controls">
+          <label className="portfolio-client-filter">
+            <span>Client</span>
+            <select
+              aria-label="Dashboard client"
+              value={clientId}
+              onChange={(e) => chooseClient(e.target.value)}
+            >
+              <option value="">All clients</option>
+              {clientOptions.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="owner-preset">
             <CalendarDays size={16} aria-hidden="true" />
             <select
@@ -495,7 +549,7 @@ export function OwnerDashboard({
           <button
             className="owner-active-range"
             aria-label="Edit date range"
-            
+
             aria-expanded={custom}
             title={rangeLabel(selection.range)}
             onClick={editDates}
@@ -521,8 +575,9 @@ export function OwnerDashboard({
             className="owner-date-info"
             aria-label="Report date details"
             title="Time zone, comparison dates and report definitions"
-            
-            aria-expanded={dateInfo} onClick={() => setDateInfo(!dateInfo)}
+
+            aria-expanded={dateInfo}
+            onClick={() => setDateInfo(!dateInfo)}
           >
             <Info size={17} />
           </button>
@@ -613,6 +668,7 @@ export function OwnerDashboard({
             <p>{compare ? rangeLabel(priorRange) : "Comparison hidden"}</p>
             <h3>How dates work</h3>
             <p>
+              Activity: request creation and delivery submission dates.
               Payments: paid date; outstanding payments: creation date. Delivery
               rate: submission date. Decisions, delivery list and workload: due
               date; payment issues: payment creation date. Attendance:
@@ -628,8 +684,18 @@ export function OwnerDashboard({
       )}
 
       <div role="status" className="owner-live-status">
-        Showing {report.due.length} requests due, {report.paid.length} payments
-        marked paid and {report.delivered.length} deliveries in this period.
+        {clientName} · Showing {report.due.length} requests due,{" "}
+        {report.paid.length} payments marked paid and {report.delivered.length}{" "}
+        deliveries in this period.
+        {clientId && (
+          <>
+            {" "}
+            <button className="text-button" onClick={() => chooseClient("")}>
+              Clear client filter
+            </button>
+          </>
+        )}
+        {compare && <> Comparing with {rangeLabel(priorRange)}. </>}
         {exported && " " + exported}
       </div>
       <div className="owner-metrics">
@@ -647,6 +713,16 @@ export function OwnerDashboard({
           </button>
         ))}
       </div>
+      <DashboardActivity state={scoped.state} report={report} />
+      <DashboardClients
+        state={scoped.state}
+        report={report}
+        onClient={(id) => {
+          chooseClient(id);
+          heading.current?.focus();
+          heading.current?.scrollIntoView({ block: "start" });
+        }}
+      />
       <div className="owner-top-grid">
         <section className="owner-panel">
           <div className="owner-panel-head">
@@ -821,6 +897,8 @@ export function OwnerDashboard({
                 : `${report.attendance.pending.length} entries awaiting review · ${report.attendance.flagged.length} entries with flags · ${(report.attendance.work / 3600).toFixed(2)}h recorded inside this period`}
           </p>
           <small>
+            {clientId &&
+              "Only entries linked to this client's requests are included. "}
             NexusVA activity is an attendance signal. Review deliverables to
             assess completed work.
           </small>
@@ -841,7 +919,8 @@ export function OwnerDashboard({
         {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
       </p>
       {detail && (
-        <Modal variant="drawer"
+        <Modal
+          variant="drawer"
           title={detailTitle}
           subtitle={rangeLabel(selection.range)}
           close={closeDetail}

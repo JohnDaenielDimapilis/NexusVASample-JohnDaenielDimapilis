@@ -1,0 +1,333 @@
+/* Scoped to Admin overview; shared role dashboards keep their existing skin. */
+.portfolio-dashboard {
+  container: portfolio / inline-size;
+  --portfolio-created: #6d4aff;
+  --portfolio-delivered: #25856a;
+  --portfolio-danger: #a33650;
+  gap: 24px;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-appearance="dark"] .portfolio-dashboard {
+  --portfolio-created: #b39bff;
+  --portfolio-delivered: #6dd8b5;
+  --portfolio-danger: #ffb6c7;
+}
+:root[data-appearance="light"] .portfolio-dashboard {
+  --theme-text: #242139;
+  --theme-muted: #625e75;
+  --theme-border: #dedbe8;
+  --theme-subtle-border: #e8e5ef;
+  --theme-raised: #f6f5fa;
+}
+.portfolio-dashboard .owner-heading h1 {
+  font-size: clamp(1.65rem, 1.3rem + 1cqi, 2.15rem);
+  letter-spacing: -0.04em;
+}
+.portfolio-dashboard .owner-heading p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+/* Override the global raised-surface skin only within this dashboard. */
+:root[data-design]
+  .app-shell
+  .portfolio-dashboard
+  :is(.owner-panel, .owner-metric, .owner-filters) {
+  background: var(--theme-raised) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--theme-border) !important;
+  border-radius: 14px;
+}
+:root[data-design][data-appearance="light"]
+  .app-shell
+  .portfolio-dashboard
+  :is(.owner-panel, .owner-metric, .owner-filters) {
+  background: #fff !important;
+}
+.portfolio-dashboard .owner-metrics {
+  gap: 0;
+  border: 1px solid var(--theme-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--theme-raised);
+}
+:root[data-design] .app-shell .portfolio-dashboard .owner-metric {
+  border: 0 !important;
+  border-right: 1px solid var(--theme-border) !important;
+  border-radius: 0;
+  padding: 22px;
+  min-height: 150px;
+}
+:root[data-design] .app-shell .portfolio-dashboard .owner-metric:last-child {
+  border-right: 0 !important;
+}
+:root[data-design] .app-shell .portfolio-dashboard .owner-metric:hover {
+  background: var(--theme-accent-soft) !important;
+}
+.portfolio-dashboard .owner-metric > strong {
+  font-size: clamp(1.4rem, 1rem + 1.5cqi, 2rem);
+  letter-spacing: -0.04em;
+}
+.portfolio-dashboard .owner-metric > small {
+  font-size: 11px;
+}
+.portfolio-dashboard .owner-panel {
+  padding: 24px;
+}
+.portfolio-dashboard .owner-filters {
+  padding: 14px 18px;
+}
+.portfolio-dashboard .owner-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.portfolio-client-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--theme-muted);
+  font-size: 12px;
+  min-width: 0;
+}
+.portfolio-client-filter select {
+  font: inherit;
+  min-height: 40px;
+  width: 165px;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+.portfolio-dashboard .owner-active-range {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.portfolio-dashboard .owner-live-status {
+  line-height: 1.7;
+  margin: -10px 0 0;
+}
+.portfolio-dashboard .owner-live-status .text-button {
+  font-size: inherit;
+  display: inline;
+}
+.portfolio-chart-summary {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 24px 0 10px;
+  flex-wrap: wrap;
+}
+.portfolio-chart-summary > strong {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.portfolio-chart-summary > strong > span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--theme-muted);
+  margin-top: 6px;
+}
+.portfolio-chart-key {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--theme-muted);
+}
+.portfolio-chart-key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.portfolio-chart-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--portfolio-created);
+}
+.portfolio-chart-key span:last-child i {
+  background: var(--portfolio-delivered);
+}
+.portfolio-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+}
+.portfolio-chart-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.portfolio-chart-scroll:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+.portfolio-chart text {
+  fill: var(--theme-muted);
+  font-size: 12px;
+  font-family: inherit;
+}
+.portfolio-chart .portfolio-gridline {
+  stroke: var(--theme-border);
+  stroke-dasharray: 3 5;
+}
+.portfolio-created {
+  fill: var(--portfolio-created);
+}
+.portfolio-delivered {
+  fill: var(--portfolio-delivered);
+}
+.portfolio-zero {
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+.portfolio-table-scroll {
+  overflow: auto;
+  max-height: 360px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  scrollbar-width: thin;
+}
+.portfolio-dashboard .portfolio-table-scroll:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+.portfolio-dashboard .portfolio-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 650px;
+  font-size: 12px;
+  color: var(--theme-text);
+}
+.portfolio-table caption {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  color: var(--theme-muted);
+}
+.portfolio-dashboard .portfolio-table :is(td, th) {
+  padding: 15px 16px;
+  border: 0;
+  border-top: 1px solid var(--theme-border);
+  text-align: right;
+  white-space: nowrap;
+}
+.portfolio-dashboard .portfolio-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--theme-raised);
+  color: var(--theme-muted);
+  font-weight: 500;
+}
+.portfolio-dashboard .portfolio-table :is(th:first-child, td:first-child) {
+  text-align: left;
+}
+.portfolio-dashboard .portfolio-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--theme-raised);
+  font-weight: 600;
+}
+.portfolio-table th button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  cursor: pointer;
+  min-height: 28px;
+}
+.portfolio-dashboard .portfolio-table .portfolio-client-link {
+  color: var(--theme-accent);
+  text-align: left;
+}
+.portfolio-client-link svg {
+  flex-shrink: 0;
+}
+.portfolio-risk {
+  color: var(--portfolio-danger);
+  font-weight: 700;
+}
+.portfolio-muted {
+  color: var(--theme-muted);
+  font-size: 11px;
+}
+.portfolio-dashboard .owner-panel-note {
+  font-size: 11px;
+  line-height: 1.8;
+}
+@container portfolio (max-width: 760px) {
+  .portfolio-dashboard .owner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-design] .app-shell .portfolio-dashboard .owner-metric {
+    padding: 18px;
+    border-bottom: 1px solid var(--theme-border) !important;
+  }
+  :root[data-design]
+    .app-shell
+    .portfolio-dashboard
+    .owner-metric:nth-child(even) {
+    border-right: 0 !important;
+  }
+  :root[data-design]
+    .app-shell
+    .portfolio-dashboard
+    .owner-metric:nth-last-child(-n + 2) {
+    border-bottom: 0 !important;
+  }
+  .portfolio-chart {
+    min-width: 570px;
+  }
+  .portfolio-activity {
+    overflow: hidden;
+  }
+  .portfolio-chart-summary {
+    gap: 24px;
+  }
+  .portfolio-chart-key {
+    margin-left: 0;
+  }
+  .portfolio-dashboard .owner-panel {
+    padding: 18px;
+  }
+  .portfolio-client-filter {
+    width: 100%;
+  }
+  .portfolio-client-filter select {
+    flex: 1;
+    width: 100%;
+  }
+  .portfolio-dashboard .owner-top-grid,
+  .portfolio-dashboard .owner-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@container portfolio (max-width: 440px) {
+  .portfolio-dashboard .owner-metric > strong {
+    font-size: 1.4rem;
+  }
+  .portfolio-dashboard .owner-heading {
+    align-items: start;
+  }
+  .portfolio-chart-summary {
+    gap: 20px;
+  }
+  .portfolio-chart-key {
+    flex-basis: 100%;
+  }
+  .portfolio-dashboard .owner-panel-head {
+    flex-wrap: wrap;
+  }
+  .portfolio-table caption {
+    max-width: 280px;
+  }
+}

@@ -12,3 +12,4 @@ backups/
 refs/
 playwright-report/
 .playwright-cli/
+output/

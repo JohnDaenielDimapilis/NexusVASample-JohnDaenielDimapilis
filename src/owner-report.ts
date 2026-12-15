@@ -162,6 +162,7 @@ export function buildOwnerReport(
   if (rangeError(range)) throw new Error(rangeError(range));
   const today = localDay(now);
   const ticketById = new Map(state.tickets.map((t) => [t.id, t]));
+  const created = state.tickets.filter((t) => inRange(t.createdAt, range));
   const due = state.tickets
     .filter((t) => inRange(t.dueDate, range))
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
@@ -299,6 +300,7 @@ export function buildOwnerReport(
   });
   return {
     range,
+    created,
     due,
     delivered,
     onTime,
@@ -330,9 +332,10 @@ function csvCell(value: unknown) {
   const text = String(value ?? "");
   return `"${(/^[\s]*[=+@-]/.test(text) ? "'" : "") + text.replaceAll('"', '""')}"`;
 }
-export function reportCsv(report: OwnerReport) {
+export function reportCsv(report: OwnerReport, client = "All clients") {
   const rows: unknown[][] = [
     ["NexusVA owner report", report.range.start, report.range.end],
+    ["Client filter", client],
     [
       "Status reflects current records; demo payments are simulated; attendance is local; corrections excluded from period hours",
     ],
@@ -389,6 +392,15 @@ export function reportCsv(report: OwnerReport) {
       r.entry.review,
       (r.work / 3600).toFixed(4),
       "work segments overlapping period; adjustments excluded",
+    ]),
+    ...report.created.map((t) => [
+      "request_created",
+      t.id,
+      t.title,
+      t.createdAt,
+      t.status,
+      t.budget,
+      "created date; may also appear as request or delivery",
     ]),
   ];
   return "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");

@@ -1,3 +1,48 @@
+# NexusVA — Operations Dashboard Portfolio
+
+An extension of the existing NexusVA Admin workspace, focused on explaining delivery performance and recorded payments through shared filters, chart data and traceable records. **Revision 1.3.4.10 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
+
+![Admin dashboard with date filters and request activity](docs/images/dashboard-desktop.png)
+
+The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. The Client and VA workspaces retain their existing workflows.
+
+**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.10.md) and [validation](VALIDATION-1.3.4.10.md) for scope and checks.
+
+## Run locally
+
+Install Node.js **22.18 or later**, then:
+
+```powershell
+git clone --branch portfolio/dashboard-v1.3.4.10 https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis.git nexusva-dashboard
+cd nexusva-dashboard
+npm ci
+npm run dev
+```
+
+Open **http://127.0.0.1:5190/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexus VA.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
+
+## What to explore
+
+- Choose a date range and inspect the displayed comparison dates.
+- Open **View data** to read the activity chart's underlying intervals.
+- Sort client results and select a client to filter the entire report.
+- Open a payment card, then export CSV and reconcile the payment rows.
+- Try mobile navigation, keyboard controls and light/dark mode.
+
+![Client delivery risk and payment breakdown](docs/images/client-performance.png)
+
+The implementation uses **React 19, TypeScript, Vite, CSS and Vitest**, with an SVG chart and no added runtime chart library. This project demonstrates application reporting and dashboard design; it does not claim a SQL pipeline or a Power BI implementation.
+
+## Checks and limits
+
+`npm run check` runs the test suite, TypeScript checks and development build. Validation covers 107 passing tests, client/CSV reconciliation, reversed and empty date ranges, sorting, responsive layouts and mobile navigation. See the validation record for exact observations and the existing bundle-size warning.
+
+Metrics describe accessible records using their stated date rules. Current statuses do not recreate historical snapshots. Payments do not measure profit; attendance signals do not prove productivity. Connected production reporting was not tested or deployed in this revision. Screenshots are illustrative and do not establish business results.
+
+Earlier local release notes below are retained as history. Their ports, setup remarks, upload status and revision names refer to those earlier versions. **For this revision use the setup above.**
+
+---
+
 # NexusVA Test Version 1.3.4.9 - Header breadcrumb removal
 
 Open **Open Nexus VA.cmd**, then visit **http://127.0.0.1:5189/**.
