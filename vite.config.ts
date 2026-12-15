@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
     define: {
       __APP_CONFIG__: JSON.stringify({ ...environment, version: displayVersion || version, revision }),
     },
-    server: { port: 5192, strictPort: true },
+    server: { port: 5193, strictPort: true },
     build: {
       outDir: `dist/${environment.environment}`,
       rollupOptions: {

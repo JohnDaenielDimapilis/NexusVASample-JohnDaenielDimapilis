@@ -807,6 +807,7 @@ export function OwnerDashboard({
           </div>
           <div
             className="owner-delivery-bar"
+            role="img"
             aria-label={`${report.due.filter((t) => t.status === "Completed").length} completed, ${report.overdue.length} overdue, ${report.due.length - report.overdue.length - report.due.filter((t) => t.status === "Completed").length} other requests`}
           >
             {report.due.length ? (

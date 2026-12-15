@@ -124,7 +124,7 @@ export function Modal({
     if (workspace) workspace.style.overflowY = "hidden";
     // Keep the page out of the keyboard and accessibility navigation while an
     // overlay is open. The overlay itself lives outside .workspace-main.
-    const background = Array.from(document.querySelectorAll<HTMLElement>(".workspace-main,.sidebar,.rail"));
+    const background = Array.from(document.querySelectorAll<HTMLElement>(".workspace-main,.sidebar,.rail,.skip-link"));
     const inertBefore = background.map((node) => node.inert);
     background.forEach((node) => { node.inert = true; });
     ref.current?.focus();

@@ -3,6 +3,13 @@
 Versions describe the application source. A release does not deploy the app.
 Payments remain simulated throughout Prototype 1.
 
+## Test Version 1.3.4.13 - 2026-12-16
+
+- Redesigned Nexora with iOS-inspired frosted navigation, floating toolbar, system typography and rounded controls across all demo roles.
+- Added readable light/dark tokens, keyboard skip navigation and contrast/motion/transparency fallbacks.
+- Reviewed 33 role/page combinations in light mode, representative dark/mobile surfaces and dialogs; corrected calendar, contrast and inherited-style issues.
+- Retained the synthetic dataset, reporting calculations and demo boundaries. Local preview uses port 5193; see revision and validation notes.
+
 ## Test Version 1.3.4.9 - 2026-11-15
 
 - Removed the shared Workspace/current-page breadcrumb while retaining mobile navigation, existing header layout and functionality.

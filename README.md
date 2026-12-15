@@ -1,12 +1,12 @@
 # Nexora — Operations Dashboard Portfolio
 
-The **Nexora Admin workspace** makes delivery performance and recorded payments easier to investigate using shared filters, charts and traceable records. It extends the existing NexusVA application. **Revision 1.3.4.12 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
+The **Nexora Admin workspace** makes delivery performance and recorded payments easier to investigate using shared filters, charts and traceable records. It extends the existing NexusVA application. **Revision 1.3.4.13 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
 
-![Admin dashboard with date filters and request activity](docs/images/dashboard-desktop.png)
+![Admin dashboard with date filters and request activity](docs/images/ios-glass-admin-light.png)
 
-The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. The Client and VA workspaces retain their existing workflows.
+The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. Revision 1.3.4.13 applies an iOS-inspired glass design across Admin, Client and Assistant pages: floating navigation, frosted chrome, rounded controls and readable data surfaces. Existing workflows and calculations are retained. [View dark mode](docs/images/ios-glass-admin-dark.png), [mobile](docs/images/ios-glass-admin-mobile.png), [Client](docs/images/ios-glass-client.png) and [Assistant](docs/images/ios-glass-assistant.png) examples.
 
-**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.12.md) and [validation](VALIDATION-1.3.4.12.md) for scope and checks.
+**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.13.md) and [validation](VALIDATION-1.3.4.13.md) for scope and checks.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5192/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
+Open **http://127.0.0.1:5193/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
 
 ## What to explore
 
@@ -29,7 +29,7 @@ Open **http://127.0.0.1:5192/** and choose **Admin workspace**. On Windows, you 
 - Open a payment card, then export CSV and reconcile the payment rows.
 - Try mobile navigation, keyboard controls and light/dark mode.
 
-![Client delivery risk and payment breakdown](docs/images/client-performance.png)
+![Client delivery risk and payment breakdown](docs/images/ios-glass-client-performance.png)
 
 The implementation uses **React 19, TypeScript, Vite, CSS and Vitest**, with an SVG chart and no added runtime chart library. This project demonstrates application reporting and dashboard design; it does not claim a SQL pipeline or a Power BI implementation.
 
@@ -48,7 +48,7 @@ The committed CSVs use a fixed December 16, 2026 snapshot. The live demo is anch
 
 ## Checks and limits
 
-`npm run check` runs the test suite, TypeScript checks and development build. Validation covers 112 passing tests, client/CSV reconciliation, reversed and empty date ranges, sorting, responsive layouts and mobile navigation. See the validation record for exact observations and the existing bundle-size warning.
+`npm run check` runs the test suite, TypeScript checks and development build. The current design review covers 33 light-mode role/page combinations, 15 dark-mode combinations, forms, menus and dialogs, plus widths from 320 to 1440px. All 112 existing tests pass. Earlier reporting checks include client/CSV reconciliation, reversed and empty date ranges and sorting. See the validation record for exact observations and the existing bundle-size warning.
 
 Metrics describe accessible records using their stated date rules. Current statuses do not recreate historical snapshots. Payments do not measure profit; attendance signals do not prove productivity. Connected production reporting was not tested or deployed in this revision. Screenshots are illustrative and do not establish business results.
 

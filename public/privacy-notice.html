@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-design="neumorphism">
+<html lang="en" data-design="ios-glass">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/nexora-mark.svg" type="image/svg+xml" />
     <title>Privacy and review notice — Nexora</title>
     <script>
       (() => {
@@ -82,9 +82,8 @@
         margin: 8px 0;
       }
     </style>
-    <link rel="stylesheet" href="/neumorphism-v1344.css" />
   </head>
-  <body class="neu-notice">
+  <body class="glass-notice">
     <header>
       <a href="/">← Nexora workspace</a>
       <button type="button" id="appearance-switch"></button>
@@ -170,5 +169,7 @@
         });
       })();
     </script>
+    <!-- Theme loads after archived revision styles in development and builds. -->
+    <link rel="stylesheet" href="/ios-glass.css" />
   </body>
 </html>

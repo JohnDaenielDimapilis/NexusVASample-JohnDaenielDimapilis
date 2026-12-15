@@ -71,7 +71,7 @@ export default function Auth({
           aria-label="Nexora home"
         >
           <img src="/nexora-wordmark.svg" alt="Nexora" />
-          <span>OPERATIONS WORKSPACE</span>
+          <span>Operations workspace</span>
         </a>
         <div className="auth-copy">
           <h1>
@@ -96,7 +96,7 @@ export default function Auth({
         <footer>
           <span>Client · Assistant · Admin</span>
           <span title={buildLabel}>
-            Nexora Test Version 1.3.4.12 · {versionLabel}
+            Nexora Test Version 1.3.4.13 · {versionLabel}
           </span>
         </footer>
       </div>

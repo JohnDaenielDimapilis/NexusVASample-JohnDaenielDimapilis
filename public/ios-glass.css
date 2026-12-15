@@ -1,0 +1,1516 @@
+/* Nexora 1.3.4.13. Glass is reserved for chrome; reading surfaces stay quiet. */
+:root[data-design="ios-glass"] {
+  --glass-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI",
+    sans-serif;
+  --glass-canvas: #f1f4fa;
+  --glass-ink: #182033;
+  --glass-muted: #536078;
+  --glass-accent: #6248bd;
+  --glass-soft: #e9e5fa;
+  --glass-line: #d6dce9;
+  --glass-control-line: #7b89a0;
+  --glass-surface: #fafbfe;
+  --glass-raised: #ffffff;
+  --glass-chrome: #f5f7fc;
+  --glass-float: #ffffff;
+  --glass-input: #fbfcff;
+  --glass-hover: #e9edf7;
+  --glass-white-edge: #ffffffee;
+  --glass-focus: #175dce;
+  --glass-shadow:
+    0 12px 38px #35466e0b, 0 2px 6px #35466e05,
+    inset 0 1px 0 var(--glass-white-edge);
+  --glass-float-shadow:
+    0 20px 55px #25385d24, 0 3px 10px #25385d0c,
+    inset 0 1px 0 var(--glass-white-edge);
+  --glass-haze-one: #c9d2ff;
+  --glass-haze-two: #dcd1f5;
+  --glass-haze-three: #ccebe8;
+  --in-oklab: ;
+  --theme-page: var(--glass-canvas);
+  --theme-surface: var(--glass-surface);
+  --theme-raised: var(--glass-raised);
+  --theme-hover: var(--glass-hover);
+  --theme-input: var(--glass-input);
+  --theme-text: var(--glass-ink);
+  --theme-muted: var(--glass-muted);
+  --theme-border: var(--glass-line);
+  --theme-subtle-border: var(--glass-line);
+  --theme-accent: var(--glass-accent);
+  --theme-accent-soft: var(--glass-soft);
+  --theme-button: #674bc4;
+  --theme-button-hover: #5238ab;
+  --theme-button-text: #ffffff;
+  --theme-sidebar: var(--glass-chrome);
+  --theme-header: var(--glass-chrome);
+  --theme-feature: #e9e5fa;
+  --theme-feature-text: var(--glass-ink);
+  --theme-feature-muted: var(--glass-muted);
+  --theme-chart-track: #e3e7f1;
+  --theme-chart-fill: #7358d6;
+  --theme-success-bg: #e2f1e9;
+  --theme-success-text: #176248;
+  --theme-warning-bg: #f9edce;
+  --theme-warning-text: #795211;
+  --theme-overlay: #111a3b69;
+  --ink: var(--glass-ink);
+  --muted: var(--glass-muted);
+  --secondary: var(--glass-muted);
+  --border: var(--glass-line);
+  --surface: var(--glass-surface);
+  --canvas: var(--glass-canvas);
+  --rail: var(--glass-chrome);
+  --brand-primary: #5339a3;
+  --brand-interactive: var(--theme-button);
+  --brand-interactive-hover: var(--theme-button-hover);
+  --brand-accent: var(--glass-accent);
+  --brand-lavender: var(--glass-muted);
+  --brand-atmosphere: transparent;
+  font-family: var(--glass-font);
+  font-size: 14px;
+  color: var(--glass-ink);
+  background: var(--glass-canvas);
+}
+:root[data-design="ios-glass"][data-appearance="dark"] {
+  --glass-canvas: #111727;
+  --glass-ink: #f0f3fc;
+  --glass-muted: #b2bed4;
+  --glass-accent: #c1afff;
+  --glass-soft: #383051;
+  --glass-line: #3b455d;
+  --glass-control-line: #7f8ea9;
+  --glass-surface: #1c2538;
+  --glass-raised: #253047;
+  --glass-chrome: #1b2437;
+  --glass-float: #232d43;
+  --glass-input: #182134;
+  --glass-hover: #313d56;
+  --glass-white-edge: #ffffff15;
+  --glass-focus: #a5c6ff;
+  --glass-shadow:
+    0 14px 34px #02081725, 0 2px 5px #02081715,
+    inset 0 1px 0 var(--glass-white-edge);
+  --glass-float-shadow:
+    0 24px 64px #02071670, inset 0 1px 0 var(--glass-white-edge);
+  --glass-haze-one: #263b76;
+  --glass-haze-two: #4a316b;
+  --glass-haze-three: #234c58;
+  --theme-button: #7960d3;
+  --theme-button-hover: #6a4ec8;
+  --theme-feature: #302b4b;
+  --theme-chart-track: #35435c;
+  --theme-chart-fill: #b39aff;
+  --theme-success-bg: #1c4036;
+  --theme-success-text: #ace5ce;
+  --theme-warning-bg: #4a3a24;
+  --theme-warning-text: #f3d293;
+  --theme-overlay: #050b1b99;
+}
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root[data-design="ios-glass"] {
+    --in-oklab: in oklab;
+  }
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root[data-design="ios-glass"] {
+    --glass-chrome: #f8faffb8;
+    --glass-surface: #ffffffdb;
+    --glass-float: #fffffff5;
+  }
+  :root[data-design="ios-glass"][data-appearance="dark"] {
+    --glass-chrome: #1b2437bb;
+    --glass-surface: #202a3fe8;
+    --glass-float: #232d43f7;
+  }
+}
+:root[data-design="ios-glass"][data-appearance] body {
+  background:
+    radial-gradient(
+      ellipse at 76% 0% var(--in-oklab),
+      var(--glass-haze-one),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 0% 65% var(--in-oklab),
+      var(--glass-haze-two),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 95% 90% var(--in-oklab),
+      var(--glass-haze-three),
+      transparent 48%
+    ),
+    var(--glass-canvas);
+  color: var(--glass-ink);
+  font-family: var(--glass-font);
+  font-weight: 400;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"]
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    button,
+    input,
+    select,
+    textarea,
+    .sidebar-brand,
+    .owner-dashboard,
+    .privacy-workspace
+  ) {
+  font-family: var(--glass-font);
+}
+:root[data-design="ios-glass"][data-appearance] body * {
+  font-family: var(--glass-font);
+}
+:root[data-design="ios-glass"] :is(code, pre, kbd) {
+  font-family: ui-monospace, monospace;
+}
+:root[data-design="ios-glass"] :is(h1, h2, h3) {
+  color: var(--glass-ink);
+  font-weight: 650;
+}
+:root[data-design="ios-glass"] :is(h1, .owner-heading h1, .section-head h1) {
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.45rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+:root[data-design="ios-glass"] :is(h2, .owner-dashboard h2) {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+:root[data-design="ios-glass"] :is(.app-shell, .privacy-workspace, .auth) {
+  --command-bg: transparent;
+  --command-panel: var(--glass-surface);
+  --command-panel-raised: var(--glass-raised);
+  --command-border: var(--glass-line);
+  --command-text: var(--glass-ink);
+  --command-muted: var(--glass-muted);
+  --command-lavender: var(--glass-accent);
+  color: var(--glass-ink);
+  background: transparent;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(
+    .workspace-main,
+    .workspace-main.overview-workspace,
+    .content,
+    .overview-content,
+    .auth-story,
+    .auth-form-side,
+    .privacy-workspace main
+  ) {
+  background: transparent !important;
+  color: var(--glass-ink);
+}
+
+/* Floating sidebar and toolbar; scrolling and role navigation remain native. */
+:root[data-design="ios-glass"] .app-shell .sidebar {
+  inset: 16px auto 16px 16px;
+  width: 232px;
+  height: calc(100dvh - 32px);
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 28px;
+  padding: 0 12px;
+  background: var(--glass-chrome);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .sidebar-brand {
+  min-height: 94px;
+  height: auto;
+  padding: 25px 12px 16px;
+}
+:root[data-design="ios-glass"] .sidebar-logo img {
+  width: 139px;
+  height: auto;
+}
+:root[data-design="ios-glass"]
+  :is(.sidebar-logo span, .auth-story .brand span) {
+  text-transform: none;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"][data-appearance="light"]
+  :is(
+    .sidebar-logo img,
+    .auth-story .brand img,
+    .privacy-workspace > header img
+  ) {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(25%) saturate(1037%)
+    hue-rotate(181deg) brightness(88%) contrast(97%);
+}
+:root[data-design="ios-glass"] .workspace-main {
+  margin-left: 260px;
+}
+:root[data-design="ios-glass"] .app-shell .workspace-chip {
+  border: 0;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 0 0 20px;
+  background: var(--glass-surface);
+}
+:root[data-design="ios-glass"]
+  :is(.workspace-chip strong, .sidebar-foot, .sidebar .nav-link) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(.workspace-chip small, .sidebar .nav-label, .sidebar .resources-label) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .workspace-letter {
+  background: var(--glass-soft);
+  color: var(--glass-accent);
+  border-radius: 11px;
+}
+:root[data-design="ios-glass"] .sidebar .nav-label {
+  padding-left: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+:root[data-design="ios-glass"] .sidebar .nav-link {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  min-height: 42px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: none;
+}
+:root[data-design="ios-glass"] .sidebar .nav-link svg {
+  color: var(--glass-muted);
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+}
+:root[data-design="ios-glass"] .sidebar .nav-link:hover {
+  background: var(--glass-hover);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .sidebar .nav-link.active {
+  background: var(--glass-raised);
+  color: var(--glass-accent);
+  font-weight: 650;
+  border-color: var(--glass-line);
+  box-shadow: 0 2px 7px #1723440a;
+}
+:root[data-design="ios-glass"] .sidebar .nav-link.active svg {
+  color: var(--glass-accent);
+  stroke-width: 2;
+}
+:root[data-design="ios-glass"] .sidebar :is(.nav-count, .nav-count.neutral) {
+  background: var(--glass-soft);
+  color: var(--glass-accent);
+  border-radius: 7px;
+}
+:root[data-design="ios-glass"] .sidebar-foot {
+  border-color: var(--glass-line);
+  font-size: 10px;
+  gap: 5px;
+}
+:root[data-design="ios-glass"] .sidebar-foot > span:last-child {
+  font-size: 9px;
+}
+:root[data-design="ios-glass"] .sidebar-scroll-region {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-line) transparent;
+}
+:root[data-design="ios-glass"] .app-shell .topbar {
+  top: 14px;
+  min-height: 62px;
+  height: auto;
+  margin: 14px 24px 0 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 24px;
+  background: var(--glass-chrome);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+}
+:root[data-design="ios-glass"] .topbar-right {
+  min-width: 0;
+  gap: 10px;
+}
+:root[data-design="ios-glass"]
+  .app-shell
+  .topbar
+  :is(.account-button, .mode-label, .breadcrumbs) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .app-shell .topbar .global-search {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-surface);
+  border-radius: 999px;
+  max-width: 260px;
+  padding: 0 12px;
+}
+:root[data-design="ios-glass"] .topbar .global-search input {
+  background: transparent;
+  color: var(--glass-ink);
+  min-height: 38px;
+  width: 160px;
+}
+:root[data-design="ios-glass"] .topbar .global-search :is(kbd, svg) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .topbar .global-search kbd {
+  background: transparent;
+  border: 0;
+}
+:root[data-design="ios-glass"] .mode-label {
+  font-size: 11px;
+}
+:root[data-design="ios-glass"] .content {
+  padding: 30px 24px 40px 16px;
+}
+:root[data-design="ios-glass"] .workspace-footer {
+  color: var(--glass-muted);
+  padding-top: 24px;
+}
+
+/* A consistent material scale: controls, reading panels, then floating sheets. */
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.app-shell, .auth, .privacy-workspace)
+  :is(
+    .panel,
+    .owner-panel,
+    .owner-filters,
+    .assistant-directory-card,
+    .file-card,
+    .tool-card,
+    .profile-card,
+    .mobile-request-card,
+    .ops-work-card,
+    .ops-template-card,
+    .ops-toolbar,
+    .ops-client-list,
+    .ops-client-detail,
+    .ops-empty-panel,
+    .time-start-panel,
+    .time-clock-panel,
+    .time-admin-watch,
+    .time-rules,
+    .privacy-panel,
+    .privacy-state,
+    .calendar-panel,
+    .calendar-upcoming,
+    .conversation-list,
+    .chat,
+    .dashboard-visual-card
+  ) {
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-white-edge) !important;
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"][data-appearance] .owner-dashboard {
+  gap: 20px;
+  --theme-text: var(--glass-ink);
+  --theme-muted: var(--glass-muted);
+  --theme-border: var(--glass-line);
+  --theme-subtle-border: var(--glass-line);
+  --theme-raised: var(--glass-raised);
+}
+:root[data-design="ios-glass"] .owner-panel {
+  padding: 24px;
+}
+:root[data-design="ios-glass"] .owner-heading {
+  align-items: center;
+}
+:root[data-design="ios-glass"] .owner-heading :is(p, small) {
+  color: var(--glass-muted);
+  font-size: 13px;
+}
+:root[data-design="ios-glass"]
+  :is(.owner-count, .owner-mode, .prototype-label) {
+  background: var(--glass-surface);
+  color: var(--glass-muted);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  font-weight: 500;
+}
+:root[data-design="ios-glass"] .owner-filters {
+  padding: 13px 16px;
+}
+:root[data-design="ios-glass"]
+  :is(.owner-filter-controls, .role-dashboard .owner-filter-controls) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+:root[data-design="ios-glass"] .app-shell .owner-metrics {
+  background: transparent;
+  gap: 14px;
+  border: 0;
+  overflow: visible;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  .app-shell
+  .owner-dashboard
+  .owner-metric {
+  border: 1px solid var(--glass-white-edge) !important;
+  background: var(--glass-surface) !important;
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow) !important;
+  padding: 22px 20px;
+  min-height: 150px;
+  gap: 10px;
+}
+:root[data-design="ios-glass"] .owner-metric > strong {
+  color: var(--glass-ink);
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.4rem);
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+:root[data-design="ios-glass"] .owner-metric > span {
+  color: var(--glass-muted);
+  font-size: 12px;
+}
+:root[data-design="ios-glass"] .owner-metric > small {
+  color: var(--glass-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+:root[data-design="ios-glass"] .owner-dashboard button.owner-metric:hover {
+  background: var(--glass-raised) !important;
+  border-color: var(--glass-control-line) !important;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .owner-live-status,
+    .owner-data-note,
+    .owner-panel-note,
+    .role-fineprint,
+    .role-empty
+  ) {
+  color: var(--glass-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .owner-top-grid,
+    .owner-bottom-grid,
+    .role-layout,
+    .role-primary,
+    .role-secondary
+  ) {
+  gap: 20px;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .owner-client,
+    .owner-team,
+    .owner-detail-row,
+    .role-record,
+    .role-action
+  ) {
+  border-radius: 12px;
+}
+:root[data-design="ios-glass"]
+  :is(.owner-client, .owner-team, .role-record, .role-action):hover {
+  background: var(--glass-hover);
+}
+:root[data-design="ios-glass"] .portfolio-dashboard {
+  --portfolio-created: #7358d6;
+  --portfolio-delivered: #23856d;
+  --portfolio-danger: #aa2946;
+}
+:root[data-design="ios-glass"][data-appearance="dark"] .portfolio-dashboard {
+  --portfolio-created: #b9a0ff;
+  --portfolio-delivered: #74dbbd;
+  --portfolio-danger: #ffb0bf;
+}
+:root[data-design="ios-glass"] .portfolio-dashboard .portfolio-table-scroll {
+  border-radius: 14px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-raised);
+}
+:root[data-design="ios-glass"]
+  .portfolio-dashboard
+  .portfolio-table
+  :is(thead th, tbody th) {
+  background: var(--glass-raised);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .portfolio-table thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+:root[data-design="ios-glass"]
+  .portfolio-dashboard
+  .portfolio-table
+  :is(td, th) {
+  padding: 15px 16px;
+  border-color: var(--glass-line);
+}
+
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(
+    .button,
+    .icon-button,
+    .appearance-switch,
+    .notification-button,
+    .account-button,
+    .owner-date-info,
+    .fc .fc-button
+  ) {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  box-shadow:
+    0 1px 3px #17234406,
+    inset 0 1px 0 var(--glass-white-edge);
+  color: var(--glass-ink);
+  min-height: 40px;
+  font-weight: 550;
+  font-size: 12px;
+  line-height: 1.4;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+:root[data-design="ios-glass"]
+  :is(.icon-button, .notification-button, .owner-date-info) {
+  min-width: 40px;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.button.primary, .button.dark, .fc .fc-button-primary.fc-button-active) {
+  background: var(--theme-button) !important;
+  border-color: var(--theme-button) !important;
+  color: #fff !important;
+  box-shadow:
+    0 3px 10px #57429724,
+    inset 0 1px 0 #ffffff22;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.button.primary, .button.dark):hover {
+  background: var(--theme-button-hover) !important;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(
+    .button.secondary,
+    .icon-button,
+    .appearance-switch,
+    .notification-button,
+    .account-button
+  ):hover {
+  background: var(--glass-hover);
+}
+:root[data-design="ios-glass"] :is(.button.danger, .button.danger-secondary) {
+  color: #a42643 !important;
+  background: #fbe8ed !important;
+  border-color: #b9415d !important;
+}
+:root[data-design="ios-glass"][data-appearance="dark"]
+  :is(.button.danger, .button.danger-secondary) {
+  color: #ffbacb !important;
+  background: #4b2838 !important;
+  border-color: #d27a96 !important;
+}
+:root[data-design="ios-glass"]
+  :is(.text-button, .team-link, .table-title:hover, .notification-action) {
+  color: var(--glass-accent);
+}
+:root[data-design="ios-glass"] :is(.text-button, .sort-button) {
+  min-height: 28px;
+}
+:root[data-design="ios-glass"] .avatar {
+  border-radius: 50%;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px #ffffff45;
+}
+:root[data-design="ios-glass"] .avatar.large {
+  border-color: var(--glass-raised);
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.app-shell, .auth, .privacy-workspace)
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(
+        [type="range"]
+      ),
+    select,
+    textarea
+  ) {
+  border: 1px solid var(--glass-control-line);
+  border-radius: 12px;
+  background: var(--glass-input);
+  color: var(--glass-ink);
+  box-shadow: none;
+  font-size: 13px;
+  min-height: 40px;
+}
+:root[data-design="ios-glass"] :is(input, textarea)::placeholder {
+  color: var(--glass-muted);
+  opacity: 1;
+}
+:root[data-design="ios-glass"]
+  :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--theme-button);
+}
+:root[data-design="ios-glass"] option {
+  background: var(--glass-raised);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .input-prefix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-control-line);
+  border-radius: 12px;
+}
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.input-prefix, .search-box, .global-search)
+  input {
+  border: 0 !important;
+  box-shadow: none;
+  background: transparent !important;
+  padding-left: 0;
+}
+:root[data-design="ios-glass"] :is(.search-box, .ops-search) {
+  border: 1px solid var(--glass-control-line);
+  border-radius: 999px;
+  background: var(--glass-input);
+}
+:root[data-design="ios-glass"]
+  :is(.field > span, .field small, .search-box svg, .ops-search svg) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] :is(.page-tabs, .view-tabs, .dashboard-tabs) {
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-chrome);
+  width: fit-content;
+  max-width: 100%;
+}
+:root[data-design="ios-glass"] .page-tabs > button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  margin: 0;
+  padding: 10px 16px;
+  min-height: 40px;
+  color: var(--glass-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+:root[data-design="ios-glass"] .page-tabs > button.active {
+  background: var(--glass-raised);
+  border-color: var(--glass-line);
+  color: var(--glass-accent);
+  box-shadow: 0 2px 5px #1820330b;
+  font-weight: 650;
+}
+:root[data-design="ios-glass"] .page-tabs button > span {
+  color: var(--glass-accent);
+  background: var(--glass-soft);
+  border-radius: 999px;
+}
+:root[data-design="ios-glass"]
+  :is(.badge, .owner-reason, .ops-chip, .time-state) {
+  border-radius: 999px;
+  font-size: 11px;
+}
+:root[data-design="ios-glass"] .badge {
+  margin-top: 0;
+  background: var(--glass-soft);
+  color: var(--glass-accent);
+}
+:root[data-design="ios-glass"] .count-pill {
+  background: var(--glass-soft);
+  color: var(--glass-accent);
+}
+:root[data-design="ios-glass"][data-appearance="dark"] .avatar {
+  background: #383051;
+  color: #e0d5ff;
+}
+:root[data-design="ios-glass"]
+  .badge:is(.paid, .completed, .approved, .active) {
+  background: var(--theme-success-bg);
+  color: var(--theme-success-text);
+}
+:root[data-design="ios-glass"]
+  .badge:is(.pending, .open, .in-review, .verified) {
+  background: var(--theme-warning-bg);
+  color: var(--theme-warning-text);
+}
+
+/* Readable data: stable table backgrounds and separators, never blurred text. */
+:root[data-design="ios-glass"]
+  :is(table, .table-toolbar, .pagination, .panel-head, .ticket-section-head) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(th, td, .panel-head, .pagination, .table-toolbar, .ticket-section-head) {
+  border-color: var(--glass-line);
+}
+:root[data-design="ios-glass"] th {
+  background: var(--glass-raised);
+  color: var(--glass-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root[data-design="ios-glass"]
+  :is(td, .table-title, .project-cell strong, .person-inline) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(.project-cell small, td small, .subtle, .muted, .table-toolbar .muted) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .clickable-row:hover {
+  background: var(--glass-hover);
+}
+:root[data-design="ios-glass"]
+  :is(
+    .project-icon,
+    .file-icon,
+    .empty-icon,
+    .date-tile,
+    .time-watch-icon,
+    .time-start-icon
+  ) {
+  background: var(--glass-soft);
+  color: var(--glass-accent);
+  border-radius: 12px;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .billing-summary,
+    .document-summary,
+    .ops-summary,
+    .ops-client-summary,
+    .time-summary,
+    .time-detail-totals
+  )
+  > div {
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 18px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow);
+}
+:root[data-design="ios-glass"]
+  :is(
+    .billing-summary,
+    .document-summary,
+    .ops-summary,
+    .ops-client-summary,
+    .time-summary
+  ) {
+  gap: 14px;
+  background: transparent;
+  border: 0;
+}
+:root[data-design="ios-glass"]
+  :is(.request-selection-bar, .billing-demo-banner, .info-note, .role-timer) {
+  background: var(--glass-soft);
+  color: var(--glass-ink);
+  border-color: var(--glass-line);
+  border-radius: 14px;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .ops-board-column,
+    .time-roster-grid article,
+    .ticket-facts,
+    .assistant-directory-foot
+  ) {
+  background: var(--glass-chrome);
+  border-color: var(--glass-line);
+  border-radius: 18px;
+}
+:root[data-design="ios-glass"]
+  :is(
+    .role-record strong,
+    .role-action strong,
+    .time-roster-grid strong,
+    .ops-work-card strong,
+    .assistant-directory-identity strong
+  ) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(
+    .role-record small,
+    .role-action small,
+    .time-roster-grid small,
+    .ops-work-card small
+  ) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .nexus-calendar .fc {
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--glass-chrome);
+  --fc-border-color: var(--glass-line);
+  --fc-today-bg-color: var(--glass-soft);
+  --fc-event-bg-color: var(--theme-button);
+  --fc-event-border-color: var(--theme-button);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .nexus-calendar .fc-day-other {
+  background: var(--glass-chrome);
+}
+:root[data-design="ios-glass"] .chat-body {
+  background: transparent;
+}
+:root[data-design="ios-glass"] .message-bubble {
+  background: var(--glass-raised);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px 20px 20px 5px;
+  box-shadow: 0 2px 6px #19213b05;
+}
+:root[data-design="ios-glass"] .own .message-bubble {
+  background: var(--theme-button);
+  color: white;
+  border-color: var(--theme-button);
+  border-radius: 20px 20px 5px 20px;
+}
+:root[data-design="ios-glass"]
+  :is(.chat-head, .chat-composer, .conversation-list, .chat-file) {
+  background: var(--glass-surface);
+  border-color: var(--glass-line);
+}
+
+/* Floating surfaces are almost opaque, preserving contrast over mixed content. */
+:root[data-design="ios-glass"][data-appearance]
+  body
+  :is(.popover, .modal, .toast) {
+  background: var(--glass-float);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 24px;
+  box-shadow: var(--glass-float-shadow);
+}
+:root[data-design="ios-glass"] .popover {
+  overflow: auto;
+  max-height: min(640px, calc(100dvh - 110px));
+}
+:root[data-design="ios-glass"]
+  :is(
+    .account-popover > button,
+    .notification-item,
+    .popover-head,
+    .account-details
+  ) {
+  border-color: var(--glass-line);
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(.account-popover > button, .notification-item):hover {
+  background: var(--glass-hover);
+}
+:root[data-design="ios-glass"]
+  :is(.notification-open p, .account-details strong) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"]
+  :is(.notification-open small, .account-details small) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .modal-backdrop {
+  background: var(--theme-overlay);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+:root[data-design="ios-glass"] .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--glass-float);
+  border-bottom: 1px solid var(--glass-line);
+  padding: 22px 24px;
+  align-items: flex-start;
+}
+:root[data-design="ios-glass"] .modal-head > .icon-button {
+  margin: 0;
+  flex: 0 0 40px;
+}
+:root[data-design="ios-glass"] .modal-head :is(h1, h2) {
+  font-size: 22px;
+  color: var(--glass-ink);
+  line-height: 1.3;
+}
+:root[data-design="ios-glass"] .modal-head p {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .modal.drawer {
+  width: min(660px, 90vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 28px 0 0 28px;
+}
+:root[data-design="ios-glass"] .drawer-backdrop {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+:root[data-design="ios-glass"] :is(.owner-report-detail, .role-report-detail) {
+  padding: 24px;
+}
+:root[data-design="ios-glass"] .workflow-page.modal {
+  width: min(100%, 880px);
+  max-width: 880px;
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+}
+:root[data-design="ios-glass"] .workflow-page .modal-head {
+  position: static;
+  padding: 0 0 24px;
+  background: transparent;
+  border: 0;
+}
+:root[data-design="ios-glass"] .workflow-page > .form {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-design="ios-glass"] .inline-panel {
+  border-radius: 22px;
+  background: var(--glass-surface);
+  border-color: var(--glass-line);
+}
+:root[data-design="ios-glass"] .toast {
+  border-radius: 18px;
+}
+
+/* The same material and type system carries into sign-in and privacy. */
+:root[data-design="ios-glass"] .auth-form-side > .prototype-label {
+  position: static;
+  align-self: flex-start;
+  padding: 6px 10px;
+  margin-bottom: 16px;
+  letter-spacing: 0;
+  font-size: 10px;
+}
+:root[data-design="ios-glass"] .auth {
+  min-height: 100dvh;
+}
+:root[data-design="ios-glass"] .auth-story {
+  border: 0;
+  box-shadow: none;
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .auth-story::before,
+:root[data-design="ios-glass"] .auth-story::after {
+  display: none;
+}
+:root[data-design="ios-glass"] .auth-story .brand img {
+  width: 185px;
+  height: auto;
+}
+:root[data-design="ios-glass"] .auth-copy h1 {
+  font-size: clamp(2.7rem, 2rem + 2.5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  font-weight: 650;
+}
+:root[data-design="ios-glass"] .auth-copy h1 em {
+  color: inherit;
+  font-style: normal;
+}
+:root[data-design="ios-glass"] .auth-story :is(p, footer, .auth-workflow) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .auth-form {
+  width: min(100%, 460px);
+  padding: 32px;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 32px;
+  box-shadow: var(--glass-float-shadow);
+}
+:root[data-design="ios-glass"] .auth-form h2 {
+  font-size: 28px;
+  font-weight: 650;
+  color: var(--glass-ink);
+  letter-spacing: -0.04em;
+}
+:root[data-design="ios-glass"] .auth-form > p {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .demo-login {
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  box-shadow: 0 2px 8px #18203305;
+  padding: 16px;
+}
+:root[data-design="ios-glass"] .demo-login:hover {
+  border-color: var(--glass-accent);
+  background: var(--glass-hover);
+}
+:root[data-design="ios-glass"] .demo-login :is(strong, svg) {
+  color: var(--glass-ink);
+}
+:root[data-design="ios-glass"] .demo-login :is(small, span > span) {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .auth-form-side > footer {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .auth-appearance-switch {
+  background: var(--glass-chrome);
+}
+:root[data-design="ios-glass"] .privacy-workspace > header {
+  background: var(--glass-chrome);
+  border-color: var(--glass-line);
+  color: var(--glass-ink);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+:root[data-design="ios-glass"] .privacy-workspace > header span {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .privacy-workspace > nav {
+  background: transparent;
+  border-color: var(--glass-line);
+}
+:root[data-design="ios-glass"] body.glass-notice > header {
+  background: var(--glass-chrome);
+  color: var(--glass-ink);
+  border-bottom: 1px solid var(--glass-line);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+:root[data-design="ios-glass"] body.glass-notice > header :is(a, button) {
+  color: var(--glass-accent);
+}
+:root[data-design="ios-glass"] body.glass-notice > header button {
+  border-color: var(--glass-control-line);
+  border-radius: 999px;
+}
+:root[data-design="ios-glass"] body.glass-notice main {
+  background: var(--glass-surface);
+  margin: 24px auto;
+  border: 1px solid var(--glass-white-edge);
+  border-radius: 28px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-design="ios-glass"] body.glass-notice aside {
+  background: var(--glass-soft);
+  border-color: var(--glass-accent);
+  border-radius: 12px;
+}
+:root[data-design="ios-glass"]
+  :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+:root[data-design="ios-glass"] .input-prefix:focus-within {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+:root[data-design="ios-glass"] .input-prefix input:focus-visible {
+  outline: none;
+}
+:root[data-design="ios-glass"] .skip-link {
+  position: fixed;
+  z-index: 300;
+  top: 10px;
+  left: 20px;
+  padding: 12px 20px;
+  background: var(--glass-float);
+  color: var(--glass-ink);
+  border: 2px solid var(--glass-focus);
+  border-radius: 999px;
+  transform: translateY(-200%);
+}
+:root[data-design="ios-glass"] .skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Review refinements: one input edge, legible search text and balanced summaries. */
+:root[data-design="ios-glass"]
+  .app-shell
+  .topbar
+  .global-search
+  input::placeholder {
+  color: var(--glass-muted) !important;
+  opacity: 1;
+}
+:root[data-design="ios-glass"][data-appearance] body .ops-search input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+:root[data-design="ios-glass"] :is(.billing-summary, .document-summary) > div {
+  padding: 16px 20px;
+  min-height: 74px;
+  flex: 1 1 180px;
+}
+:root[data-design="ios-glass"]
+  :is(.billing-summary, .document-summary)
+  > div
+  > strong {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+:root[data-design="ios-glass"] .ops-lane {
+  background: var(--glass-chrome);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+:root[data-design="ios-glass"] .time-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-chrome);
+}
+:root[data-design="ios-glass"] .time-tabs > button {
+  color: var(--glass-muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 40px;
+  font-size: 12px;
+}
+:root[data-design="ios-glass"] .time-tabs > button.active {
+  color: var(--glass-accent);
+  background: var(--glass-raised);
+  border-color: var(--glass-line);
+  box-shadow: 0 2px 5px #1820330b;
+}
+@media (max-width: 700px) {
+  :root[data-design="ios-glass"][data-appearance]
+    body
+    :is(
+      .button,
+      .icon-button,
+      .appearance-switch,
+      .notification-button,
+      .account-button,
+      .owner-date-info,
+      .nav-link
+    ) {
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"] .sidebar .nav-link {
+    font-size: 13px;
+  }
+  :root[data-design="ios-glass"] .time-tabs {
+    border-radius: 20px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 701px) {
+  :root[data-design="ios-glass"] .app-shell .topbar {
+    padding-inline: 12px;
+    margin-right: 16px;
+  }
+  :root[data-design="ios-glass"] .topbar-right {
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"] .mode-label {
+    display: none;
+  }
+  :root[data-design="ios-glass"] .topbar .global-search {
+    flex: 0 1 190px;
+    min-width: 100px;
+  }
+  :root[data-design="ios-glass"] .topbar .global-search input {
+    width: 100%;
+    min-width: 0;
+  }
+  :root[data-design="ios-glass"] .owner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  :root[data-design="ios-glass"] .app-shell .sidebar {
+    inset: 10px auto 10px 10px;
+    width: min(290px, calc(100vw - 32px));
+    height: calc(100dvh - 20px);
+    border-radius: 26px;
+    transform: translateX(calc(-100% - 20px));
+    z-index: 61;
+    background: var(--glass-float);
+  }
+  :root[data-design="ios-glass"] .app-shell.nav-open .sidebar {
+    transform: translateX(0);
+  }
+  :root[data-design="ios-glass"] .workspace-main {
+    margin-left: 0;
+  }
+  :root[data-design="ios-glass"] .mobile-shade {
+    background: #111c3f59;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    z-index: 60;
+  }
+}
+@media (max-width: 700px) {
+  :root[data-design="ios-glass"] .app-shell .sidebar {
+    inset: 10px auto 10px 10px;
+    width: min(290px, calc(100vw - 32px));
+    height: calc(100dvh - 20px);
+    border-radius: 26px;
+    transform: translateX(calc(-100% - 20px));
+    z-index: 61;
+    background: var(--glass-float);
+  }
+  :root[data-design="ios-glass"] .app-shell.nav-open .sidebar {
+    transform: translateX(0);
+  }
+  :root[data-design="ios-glass"] .workspace-main {
+    margin-left: 0;
+  }
+  :root[data-design="ios-glass"] .app-shell .topbar {
+    top: 10px;
+    margin: 10px 12px 0;
+    padding: 8px;
+    min-height: 60px;
+    border-radius: 22px;
+  }
+  :root[data-design="ios-glass"] .topbar-right {
+    gap: 7px;
+  }
+  :root[data-design="ios-glass"]
+    .app-shell
+    .topbar
+    :is(.global-search, .mode-label) {
+    display: none;
+  }
+  :root[data-design="ios-glass"] .topbar .account-button {
+    min-width: 44px;
+    padding: 5px;
+  }
+  :root[data-design="ios-glass"] .topbar .account-button > span:not(.avatar),
+  :root[data-design="ios-glass"] .topbar .account-button > svg {
+    display: none;
+  }
+  :root[data-design="ios-glass"] .content {
+    padding: 24px 14px 32px;
+  }
+  :root[data-design="ios-glass"] :is(.owner-panel, .owner-filters) {
+    padding: 18px;
+    border-radius: 20px;
+  }
+  :root[data-design="ios-glass"][data-appearance]
+    body
+    .app-shell
+    .owner-dashboard
+    .owner-metric {
+    border-radius: 20px;
+    padding: 18px 14px;
+    min-height: 156px;
+  }
+  :root[data-design="ios-glass"] .owner-metric > strong {
+    font-size: clamp(1.45rem, 1.2rem + 1vw, 1.8rem);
+  }
+  :root[data-design="ios-glass"] .app-shell .owner-metrics {
+    gap: 10px;
+  }
+  :root[data-design="ios-glass"] .owner-heading > .owner-mode {
+    display: none;
+  }
+  :root[data-design="ios-glass"] .owner-filter-controls {
+    gap: 10px;
+  }
+  :root[data-design="ios-glass"] .page-tabs {
+    border-radius: 20px;
+    flex-wrap: wrap;
+  }
+  :root[data-design="ios-glass"] .page-tabs > button {
+    padding: 9px 12px;
+  }
+  :root[data-design="ios-glass"] .mobile-shade {
+    background: #111c3f59;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    z-index: 60;
+  }
+  :root[data-design="ios-glass"] .modal-backdrop {
+    padding: 12px;
+  }
+  :root[data-design="ios-glass"] .modal {
+    max-height: calc(100dvh - 24px);
+    border-radius: 24px;
+  }
+  :root[data-design="ios-glass"] .drawer-backdrop {
+    padding: 0;
+  }
+  :root[data-design="ios-glass"] .modal.drawer {
+    width: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  :root[data-design="ios-glass"] .modal-head {
+    padding: 18px;
+  }
+  :root[data-design="ios-glass"]
+    :is(.owner-report-detail, .role-report-detail) {
+    padding: 18px;
+  }
+  :root[data-design="ios-glass"] .workflow-page > .form {
+    padding: 20px 16px;
+  }
+  :root[data-design="ios-glass"] .popover {
+    max-width: calc(100vw - 28px);
+  }
+  :root[data-design="ios-glass"] .auth-form {
+    padding: 24px 20px;
+    border-radius: 26px;
+  }
+  :root[data-design="ios-glass"] .auth-story {
+    padding: 34px 24px;
+  }
+  :root[data-design="ios-glass"] .auth-form-side {
+    padding: 24px 16px;
+  }
+  :root[data-design="ios-glass"] body.glass-notice main {
+    margin: 14px;
+    padding-inline: 20px;
+  }
+  :root[data-design="ios-glass"] body.glass-notice > header {
+    padding-inline: 16px;
+    flex-wrap: wrap;
+  }
+}
+/* Keep adjacent-month dates readable; background, rather than opacity, marks them. */
+:root[data-design="ios-glass"] .fc :is(.fc-prev-button, .fc-next-button) {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.3rem;
+}
+:root[data-design="ios-glass"] .fc .fc-day-other .fc-daygrid-day-top {
+  opacity: 1;
+}
+:root[data-design="ios-glass"] .fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"] .fc .fc-day-other {
+  background: var(--glass-soft);
+}
+@media (pointer: coarse) {
+  :root[data-design="ios-glass"]
+    :is(
+      .button,
+      .icon-button,
+      .appearance-switch,
+      .notification-button,
+      .account-button,
+      .nav-link,
+      .owner-date-info,
+      .text-button
+    ) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design="ios-glass"] *,
+  :root[data-design="ios-glass"] *::before,
+  :root[data-design="ios-glass"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-design="ios-glass"] {
+    --glass-chrome: #f7f9ff;
+    --glass-surface: #ffffff;
+    --glass-float: #ffffff;
+    --glass-white-edge: #7b89a0;
+  }
+  :root[data-design="ios-glass"][data-appearance="dark"] {
+    --glass-chrome: #1b2437;
+    --glass-surface: #1c2538;
+    --glass-float: #232d43;
+    --glass-white-edge: #7f8ea9;
+  }
+  :root[data-design="ios-glass"]
+    :is(.sidebar, .topbar, .modal-backdrop, .mobile-shade) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-design="ios-glass"][data-appearance] {
+    --glass-ink: CanvasText;
+    --glass-muted: CanvasText;
+    --glass-canvas: Canvas;
+    --glass-surface: Canvas;
+    --glass-raised: Canvas;
+    --glass-chrome: Canvas;
+    --glass-float: Canvas;
+    --glass-input: Field;
+    --glass-accent: LinkText;
+    --glass-line: ButtonText;
+    --glass-control-line: ButtonText;
+    --glass-white-edge: ButtonText;
+    --glass-focus: Highlight;
+    --glass-soft: Canvas;
+    --theme-button: ButtonFace;
+    --theme-button-text: ButtonText;
+  }
+  :root[data-design="ios-glass"] body {
+    background: Canvas;
+  }
+  :root[data-design="ios-glass"]
+    :is(.sidebar, .topbar, .modal-backdrop, .mobile-shade) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  :root[data-design="ios-glass"] .sidebar .nav-link.active {
+    border: 2px solid Highlight;
+  }
+  :root[data-design="ios-glass"] :is(.portfolio-created, .portfolio-delivered) {
+    fill: CanvasText;
+  }
+  :root[data-design="ios-glass"] .portfolio-gridline {
+    stroke: CanvasText;
+  }
+  :root[data-design="ios-glass"][data-appearance]
+    body
+    :is(
+      .button.primary,
+      .button.dark,
+      .fc .fc-button-primary.fc-button-active
+    ) {
+    color: ButtonText !important;
+    background: ButtonFace !important;
+    border-color: ButtonText !important;
+  }
+}

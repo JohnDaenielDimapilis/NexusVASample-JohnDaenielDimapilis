@@ -4,15 +4,15 @@ Nexora (formerly NexusVA) is an existing workspace for clients, virtual assistan
 
 This revision extends [the original repository](https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis). It is an improvement to an existing application, rather than a claim that the whole application was newly built for this case study. Its analytical work covers metric definitions, grouping, consistent filters, record reconciliation and readable presentation. The implementation uses React, TypeScript, CSS and Vitest. It is not a Power BI report or a SQL data pipeline.
 
-The current revision adds a larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
+Revision 1.3.4.13 adds an iOS-inspired glass design across all three workspaces, with frosted navigation, rounded controls and readable chart/table surfaces. The previous revision supplied the larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
 
 ## The decision the dashboard supports
 
 An administrator needs to know whether requests and deliveries are occurring at similar times, which clients have unfinished work past its due date, and which records explain a payment total. The activity chart shows requests created and deliveries submitted over the chosen dates. The client table puts delivery risk, on-time submission results and recorded payments side by side. A client selection applies to every overview panel, detail drawer and exported report.
 
-![Improved Admin dashboard](images/dashboard-desktop.png)
+![Improved Admin dashboard](images/ios-glass-admin-light.png)
 
-Compare with the [original dashboard](images/dashboard-before.png), or see the [desktop dark appearance](images/dashboard-dark.png).
+Compare with the [original dashboard](images/dashboard-before.png), or see the [desktop dark appearance](images/ios-glass-admin-dark.png).
 
 The current Nexora screenshots use illustrative data captured on December 16, 2026. The original Nexus screenshot and the numerical reconciliation below were captured on December 15 in revision 1.3.4.10; their original assets remain in Git history at commit fbb215b. The original desktop image uses December 1–31; the rebranded desktop uses month to date. Different capture dates and filters can change the displayed totals. New users start with Month to date, and can choose other periods. The current mobile and dark-mode examples also show Month to date. Sample dates are generated relative to the first opening of a fresh demo; saved browser workspaces are not reset automatically, so a later opening can produce different totals.
 
@@ -44,19 +44,19 @@ Studio North also had two requests past due with no recorded delivery, while its
 
 This is the main analytical benefit of the change: the dashboard makes the definition and supporting records available during investigation. It does not demonstrate that delivery delays, costs or collection times improved after implementation. No real business impact was measured.
 
-![Sortable client results](images/client-performance.png)
+![Sortable client results](images/ios-glass-client-performance.png)
 
 ## Design and interaction choices
 
-The reporting area retains the existing purple brand but uses flatter surfaces and a continuous summary strip so readers can compare figures. Numbers align, chart labels use plain language, and risk is shown with a number as well as color. A client row filters the report and returns keyboard focus to its heading. The selected client, selected dates and comparison dates remain visible above the figures. Clear client filter restores the workspace totals.
+The reporting area retains violet accents but uses translucent navigation and a floating toolbar above more opaque reading surfaces. Summary cards remain aligned for comparison. Glass is concentrated in the navigation so the data stays easy to read. Numbers align, chart labels use plain language, and risk is shown with a number as well as color. A client row filters the report and returns keyboard focus to its heading. The selected client, selected dates and comparison dates remain visible above the figures. Clear client filter restores the workspace totals.
 
 The client table supports sorting by client, created count, due count, overdue count and payments. Sort state is exposed to assistive technology. Both tables use standard row and column headers. On a narrow screen, tables and the chart scroll inside named, keyboard-focusable regions; the page itself does not need horizontal scrolling. The data-table alternative makes the chart values available without relying on hover or color. Existing mobile navigation, request actions and light/dark switching are retained.
 
-<img src="images/dashboard-mobile-dark.png" alt="Mobile Admin summary in dark mode" width="320" />
+<img src="images/ios-glass-admin-mobile.png" alt="Mobile Admin summary with iOS-inspired glass styling" width="320" />
 
 ## Review it in five minutes
 
-1. Follow the setup in [the revision notes](../REVISION-1.3.4.12.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
+1. Follow the setup in [the revision notes](../REVISION-1.3.4.13.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
 2. Read the date and comparison labels. Open View data to inspect the chart intervals and compare the delivered total with the delivery card.
 3. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
 4. Export CSV. Read its Client filter line and select a row type before reconciling totals. Clear the client filter and confirm the workspace total returns.
@@ -64,7 +64,7 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Validation and next steps
 
-[The validation record](../VALIDATION-1.3.4.12.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
+[The validation record](../VALIDATION-1.3.4.13.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
 
 A realistic next stage is to add server-managed status history, invoice due dates and cost records, then reconcile the dashboard against accounting and request exports with a named business owner. Those additions would support historical backlog, payment aging and contribution analysis. After that, test whether administrators can correctly identify the highest-priority overdue requests and reconcile a client payment total in under two minutes. Record the baseline and follow-up task times, errors and sample size before claiming an improvement.
 

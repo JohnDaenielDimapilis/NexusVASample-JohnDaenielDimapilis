@@ -1208,6 +1208,21 @@ export default function App() {
     <div
       className={`app-shell command-v131 scroll-layout-v132 revision-v1341 revision-v1346 ${mobile ? "nav-open" : ""}`}
     >
+      <a
+        className="skip-link"
+        href="#workspace-content"
+        onClick={(event) => {
+          const heading = document.querySelector<HTMLElement>("#workspace-content h1");
+          if (heading) {
+            event.preventDefault();
+            heading.tabIndex = -1;
+            heading.focus();
+            heading.scrollIntoView({ block: "start" });
+          }
+        }}
+      >
+        Skip to workspace
+      </a>
       <aside className="rail" aria-label="Quick navigation">
         <a
           className="rail-brand"
@@ -1275,7 +1290,7 @@ export default function App() {
         <div className="sidebar-brand">
           <div className="sidebar-logo" aria-label="Nexora">
             <img src="/nexora-wordmark.svg" alt="Nexora" />
-            <span>OPERATIONS WORKSPACE</span>
+            <span>Operations workspace</span>
           </div>
           <button
             className="icon-button mobile-close"
@@ -1371,7 +1386,7 @@ export default function App() {
             <div className="sidebar-foot" title={buildLabel}>
               <span className="online-dot" />
               {environmentShortLabel} · {mode === "demo" ? "Demo" : "Connected"}
-              <span title={buildLabel}>Test Version 1.3.4.12</span>
+              <span title={buildLabel}>Test Version 1.3.4.13</span>
             </div>
           </div>
         </div>
@@ -1504,6 +1519,7 @@ export default function App() {
           </div>
         </header>
         <main
+          id="workspace-content"
           className={`content ${dialog?.type === "request" ? "creating-request" : ""} ${page === "Overview" ? `overview-content ${actor.role === "client" ? "has-attention" : ""}` : ""}`}
           key={page}
         >
@@ -1525,7 +1541,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onBilling={() => navigate("Billing")}
                 onClients={() => navigate("Clients")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.12 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.13 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
           {page === "Overview" && ["client", "staff"].includes(actor.role) && (
@@ -1538,7 +1554,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onCreate={() => setDialog({ type: "request" })}
                 onBoard={() => navigate("Work board")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.12 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.13 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
 
@@ -1861,6 +1877,8 @@ export default function App() {
                   <FullCalendar
                     plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                     initialView="dayGridMonth"
+                    buttonIcons={false}
+                    buttonText={{ prev: "‹", next: "›" }}
                     headerToolbar={{
                       left: "prev,next today",
                       center: "title",
