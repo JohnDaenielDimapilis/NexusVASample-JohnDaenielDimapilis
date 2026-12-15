@@ -12,7 +12,7 @@ import {
   Square,
   Timer,
 } from "lucide-react";
-import { Avatar, Badge, Empty, Field, Modal, SectionHead } from "./components";
+import { Avatar, Badge, Empty, Field, Modal, SectionHead, PagedRecords } from "./components";
 import { companyName } from "./brand-config";
 import { mode } from "./data";
 import type { Profile, Workspace } from "./types";
@@ -845,7 +845,7 @@ export function TimeWorkspace({
               onClick={() => exportEntries(filtered, state, now)}
             >
               <Download size={16} />
-              Export visible entries
+              Export filtered entries
             </button>
           )
         }
@@ -877,6 +877,8 @@ export function TimeWorkspace({
             />
           )}
           {actor.role === "admin" && (
+            <details className="workspace-disclosure">
+            <summary>Team attendance · {entries.filter(entry => entry.endedAt === null).length} active sessions</summary>
             <section
               className="time-roster"
               aria-label="Current assistant attendance"
@@ -928,6 +930,7 @@ export function TimeWorkspace({
                 })}
               </div>
             </section>
+            </details>
           )}
           <div
             className="time-tabs"
@@ -1018,8 +1021,9 @@ export function TimeWorkspace({
             <span>Times shown in {zone}</span>
           </div>
           {filtered.length ? (
-            <div className="time-entries">
-              {filtered.map((entry) => {
+            <PagedRecords key={`${tab}:${query}:${staffId}`} items={filtered} label="Time entries" pageSize={6} mobilePageSize={4}>
+            {pageEntries => <div className="time-entries">
+              {pageEntries.map((entry) => {
                 const ticket = state.tickets.find(
                   (t) => t.id === entry.ticketId,
                 );
@@ -1064,7 +1068,8 @@ export function TimeWorkspace({
                   </button>
                 );
               })}
-            </div>
+            </div>}
+            </PagedRecords>
           ) : (
             <div className="ops-empty-panel">
               <Empty

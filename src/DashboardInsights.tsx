@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { PagedRecords } from "./components";
 import type { Workspace } from "./types";
 import type { OwnerReport } from "./owner-report";
 import { buildActivity, buildClientBreakdown } from "./dashboard-insights";
@@ -25,6 +26,17 @@ export function DashboardActivity({
   report: OwnerReport;
 }) {
   const [table, setTable] = useState(false);
+  const chartContainer = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(840);
+  useEffect(() => {
+    const element = chartContainer.current;
+    if (!element) return;
+    const resize = () => setWidth(Math.max(240, Math.floor(element.clientWidth)));
+    const observer = new ResizeObserver(resize);
+    resize();
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const rows = useMemo(
     () => buildActivity(state, report.range),
     [state, report.range],
@@ -33,8 +45,7 @@ export function DashboardActivity({
   const delivered = rows.reduce((n, r) => n + r.delivered, 0);
   const max = Math.max(1, ...rows.flatMap((r) => [r.created, r.delivered]));
   const ceiling = Math.max(2, Math.ceil(max / 2) * 2);
-  const width = 840,
-    left = 34,
+  const left = 34,
     top = 18,
     bottom = 200;
   const step = (width - left - 12) / rows.length;
@@ -80,6 +91,7 @@ export function DashboardActivity({
       </div>
       <div
         className="portfolio-chart-scroll"
+        ref={chartContainer}
         role="region"
         tabIndex={0}
         aria-label="Activity chart. Scroll horizontally on small screens or select View data."
@@ -255,7 +267,8 @@ export function DashboardClients({
         </span>
       </div>
       {rows.length ? (
-        <div
+        <PagedRecords key={`${sort}:${ascending}:${report.range.start}:${report.range.end}:${state.tickets.length}`} items={rows} pageSize={6} mobilePageSize={4} label="Client performance">
+        {pageClients => <div
           className="portfolio-table-scroll"
           role="region"
           aria-labelledby="client-caption"
@@ -277,7 +290,7 @@ export function DashboardClients({
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
+              {pageClients.map((r) => (
                 <tr key={r.id}>
                   <th scope="row">
                     <button
@@ -313,7 +326,8 @@ export function DashboardClients({
               ))}
             </tbody>
           </table>
-        </div>
+        </div>}
+        </PagedRecords>
       ) : (
         <p className="owner-empty">
           No client activity matches these dates. Try a wider range or clear the

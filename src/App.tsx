@@ -73,6 +73,7 @@ import {
   Avatar,
   Badge,
   DataTable,
+  PagedRecords,
   Empty,
   Field,
   Form,
@@ -1391,7 +1392,7 @@ export default function App() {
             <div className="sidebar-foot" title={buildLabel}>
               <span className="online-dot" />
               {environmentShortLabel} · {mode === "demo" ? "Demo" : "Connected"}
-              <span title={buildLabel}>Test Version 1.3.4.14</span>
+              <span title={buildLabel}>Test Version 1.3.4.15</span>
             </div>
           </div>
         </div>
@@ -1546,7 +1547,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onBilling={() => navigate("Billing")}
                 onClients={() => navigate("Clients")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.14 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.15 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
           {page === "Overview" && ["client", "staff"].includes(actor.role) && (
@@ -1559,7 +1560,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onCreate={() => setDialog({ type: "request" })}
                 onBoard={() => navigate("Work board")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.14 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.15 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
 
@@ -1633,8 +1634,9 @@ export default function App() {
                 found
               </p>
               {availableAssistants.length ? (
-                <div className="assistant-directory-grid">
-                  {availableAssistants.map((profile) => {
+                <PagedRecords key={`${assistantSearch}:${assistantCategory}:${assistantAvailability}`} items={availableAssistants} label="Assistants" mobilePageSize={2}>
+                {pageAssistants => <div className="assistant-directory-grid">
+                  {pageAssistants.map((profile) => {
                     const pastRatings = overviewTickets.filter(
                       (ticket) =>
                         ticket.assigneeId === profile.id && ticket.rating,
@@ -1701,7 +1703,8 @@ export default function App() {
                       </article>
                     );
                   })}
-                </div>
+                </div>}
+                </PagedRecords>
               ) : (
                 <Empty
                   icon={<Users size={24} />}
@@ -2594,7 +2597,8 @@ export default function App() {
                       />
                     </Field>
                     {actor.role === "staff" && (
-                      <>
+                      <details className="workspace-disclosure profile-preferences">
+                        <summary>Availability, matching and service skills</summary>
                         <div className="form-section-title">
                           <h3>Your work, your way</h3>
                           <p>
@@ -2655,7 +2659,7 @@ export default function App() {
                             ))}
                           </div>
                         </div>
-                      </>
+                      </details>
                     )}
                     <div className="form-actions">
                       <span className="muted">

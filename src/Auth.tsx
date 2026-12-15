@@ -101,7 +101,7 @@ export default function Auth({
         <footer>
           <span>Client · Assistant · Admin</span>
           <span title={buildLabel}>
-            Nexora Test Version 1.3.4.14 · {versionLabel}
+            Nexora Test Version 1.3.4.15 · {versionLabel}
           </span>
         </footer>
       </div>

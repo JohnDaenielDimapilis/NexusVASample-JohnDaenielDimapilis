@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { CalendarDays, Download, Info } from "lucide-react";
-import { InlinePanel } from "./components";
+import { InlinePanel, ReportFilters } from "./components";
 import { rangeError, reportPresets, presetRange } from "./owner-report";
 import type { Preset, ReportRange } from "./owner-report";
 
@@ -64,6 +64,7 @@ export function RoleDateFilter({
   const error = rangeError(draft);
   return (
     <>
+      <ReportFilters summary={roleRangeLabel(selection.range)}>
       <section className="owner-filters" aria-label="Dashboard date filters">
         <div className="owner-filter-controls">
           <label className="owner-preset">
@@ -119,6 +120,7 @@ export function RoleDateFilter({
           </button>
         </div>
       </section>
+      </ReportFilters>
       {editing && (
         <InlinePanel
           title="Custom report dates"

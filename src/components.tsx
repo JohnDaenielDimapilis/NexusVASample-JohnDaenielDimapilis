@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import {
@@ -90,6 +91,62 @@ export function SectionHead({
       {action}
     </div>
   );
+}
+
+/** Small, bounded collections keep records reachable without rendering an archive. */
+export function PagedRecords<T>({ items, children, label, pageSize = 4, mobilePageSize = pageSize }: {
+  items: T[];
+  children: (visible: T[]) => ReactNode;
+  label: string;
+  pageSize?: number;
+  mobilePageSize?: number;
+}) {
+  const [requestedPage, setPage] = useState(0);
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 700px)").matches);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 700px)");
+    const update = () => setNarrow(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const size = narrow ? mobilePageSize : pageSize;
+  const pageCount = Math.max(1, Math.ceil(items.length / size));
+  const page = Math.min(requestedPage, pageCount - 1);
+  return <div className="paged-records">
+    {children(items.slice(page * size, (page + 1) * size))}
+    {items.length > pageSize && <div className="collection-pagination" role="group" aria-label={`${label} pagination`}>
+      <span role="status">{page * size + 1}–{Math.min((page + 1) * size, items.length)} of {items.length}</span>
+      <div>
+        <button type="button" className="icon-button" aria-label={`${label}: previous page`} disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronLeft size={16} /></button>
+        <select aria-label={`${label}: page`} value={page} onChange={event => setPage(Number(event.target.value))}>
+          {Array.from({ length: pageCount }, (_, index) => <option key={index} value={index}>{index + 1}</option>)}
+        </select>
+        <span>of {pageCount}</span>
+        <button type="button" className="icon-button" aria-label={`${label}: next page`} disabled={page === pageCount - 1} onClick={() => setPage(page + 1)}><ChevronRight size={16} /></button>
+      </div>
+    </div>}
+  </div>;
+}
+
+export function DashboardViews<T extends string>({ value, onChange, views }: {
+  value: T;
+  onChange: (view: T) => void;
+  views: { id: T; label: string }[];
+}) {
+  return <div className="workspace-views" role="group" aria-label="Dashboard view">
+    {views.map(view => <button type="button" key={view.id} aria-pressed={value === view.id} onClick={() => onChange(view.id)}>{view.label}</button>)}
+  </div>;
+}
+
+export function ReportFilters({ summary, children }: { summary: string; children: ReactNode }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  return <div className="report-filters">
+    <button type="button" className="mobile-filter-toggle" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
+      <SlidersHorizontal size={16} aria-hidden="true" /><strong>Filters</strong><span>{summary}</span>
+    </button>
+    <div id={id} className="report-filter-content" data-expanded={expanded}>{children}</div>
+  </div>;
 }
 export function Modal({
   title,
@@ -316,16 +373,39 @@ export function DataTable<T>({
   pageSize?: number;
 }) {
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [customPageSize, setCustomPageSize] = useState(false);
+  const [pagination, setPagination] = useState(() => ({
+    pageIndex: 0,
+    pageSize: window.matchMedia("(max-width: 700px)").matches ? Math.min(4, pageSize) : pageSize,
+  }));
+  useEffect(() => {
+    if (customPageSize) return;
+    const media = window.matchMedia("(max-width: 700px)");
+    const update = () => setPagination({ pageIndex: 0, pageSize: media.matches ? Math.min(4, pageSize) : pageSize });
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [pageSize, customPageSize]);
+  // Parent refreshes can create a new array for the same records. Keep the
+  // chosen page in that case; reset when filtering changes the record IDs.
+  const recordIds = data.map(row => typeof row === "object" && row !== null && "id" in row ? String(row.id) : JSON.stringify(row)).join("\u001f");
+  useEffect(() => {
+    setPagination(current => ({ ...current, pageIndex: 0 }));
+  }, [recordIds]);
   const sortId = useId();
   const table = useReactTable({
     data,
     columns,
-    state: { sorting },
-    onSortingChange: setSorting,
+    state: { sorting, pagination },
+    onSortingChange: (update) => {
+      setSorting(update);
+      setPagination(current => ({ ...current, pageIndex: 0 }));
+    },
+    onPaginationChange: setPagination,
+    autoResetPageIndex: false,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize } },
   });
   return (
     <>
@@ -342,6 +422,7 @@ export function DataTable<T>({
             onChange={(event) => {
               const [id, direction] = event.target.value.split(":");
               setSorting(id ? [{ id, desc: direction === "desc" }] : []);
+              setPagination(current => ({ ...current, pageIndex: 0 }));
             }}
           >
             <option value="">Default order</option>
@@ -363,7 +444,7 @@ export function DataTable<T>({
           </select>
         </div>
       )}
-      <div className={`table-scroll ${mobileCard ? "has-mobile-cards" : ""}`}>
+      <div className={`table-scroll ${mobileCard ? "has-mobile-cards" : ""}`} role="region" aria-label="Results table" tabIndex={0}>
         <table>
           <thead>
             {table.getHeaderGroups().map((g) => (
@@ -447,12 +528,20 @@ export function DataTable<T>({
           {!data.length && <div className="table-empty">{empty}</div>}
         </div>
       )}
-      {data.length > pageSize && (
+      {data.length > 0 && (
         <div className="pagination">
+          <label className="table-page-size">Rows
+            <select aria-label="Rows per page" value={pagination.pageSize} onChange={event => {
+              setCustomPageSize(true);
+              setPagination({ pageIndex: 0, pageSize: Number(event.target.value) });
+            }}>
+              {[...new Set([4, 6, 8, 12, 16, pageSize])].sort((a, b) => a - b).map(size => <option key={size} value={size}>{size}</option>)}
+            </select>
+          </label>
           <span>
-            {table.getState().pagination.pageIndex * pageSize + 1}–
+            {table.getState().pagination.pageIndex * pagination.pageSize + 1}–
             {Math.min(
-              (table.getState().pagination.pageIndex + 1) * pageSize,
+              (table.getState().pagination.pageIndex + 1) * pagination.pageSize,
               data.length,
             )}{" "}
             of {data.length} results
@@ -466,7 +555,9 @@ export function DataTable<T>({
             >
               <ChevronLeft size={16} />
             </button>
-            <span>{table.getState().pagination.pageIndex + 1}</span>
+            <select aria-label="Results page" value={pagination.pageIndex} onChange={event => table.setPageIndex(Number(event.target.value))}>
+              {Array.from({ length: table.getPageCount() }, (_, index) => <option key={index} value={index}>{index + 1}</option>)}
+            </select>
             <button
               className="icon-button"
               aria-label="Next page"

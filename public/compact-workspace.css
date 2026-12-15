@@ -1,0 +1,1682 @@
+/* Nexora 1.3.4.15. Keep touch targets; remove repeated and unbounded stacks. */
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .content {
+  padding: 18px 16px 20px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .topbar {
+  min-height: 56px;
+  padding-block: 6px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.section-head, .owner-heading) {
+  margin-bottom: 0;
+  gap: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.section-head h1, .owner-heading h1) {
+  font-size: clamp(1.6rem, 1.3rem + 0.6vw, 2rem);
+  line-height: 1.2;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.section-head p, .owner-heading p) {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.owner-dashboard, .ops-page, .time-workspace) {
+  gap: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-footer {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(
+    .owner-panel,
+    .owner-filters,
+    .ops-client-detail,
+    .calendar-panel,
+    .calendar-upcoming
+  ) {
+  padding: 16px;
+  border-radius: 20px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.panel-head, .owner-panel-head) {
+  margin-bottom: 12px;
+  gap: 8px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-panel-head
+  p {
+  margin-top: 3px;
+  line-height: 1.4;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-panel
+  h2 {
+  font-size: 16px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-metrics {
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-dashboard
+  .owner-metric {
+  padding: 12px 14px;
+  min-height: 112px;
+  gap: 5px;
+  border-radius: 18px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-metric
+  > strong {
+  font-size: clamp(1.4rem, 1.1rem + 0.7vw, 2rem);
+  line-height: 1.15;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-metric
+  > small {
+  line-height: 1.4;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-live-status {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-filters {
+  padding: 8px 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-filter-controls {
+  gap: 8px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-filter-controls
+  :is(select, .button, .owner-active-range, .owner-date-info) {
+  min-height: 38px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-preset {
+  min-width: 145px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-client-filter
+  select {
+  width: 145px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .mobile-filter-toggle {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-views {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  gap: 4px;
+  background: var(--glass-chrome);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-views
+  button {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--glass-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-views
+  button[aria-pressed="true"] {
+  background: var(--glass-raised);
+  color: var(--glass-accent);
+  border-color: var(--glass-line);
+  box-shadow: 0 2px 4px #18203308;
+  font-weight: 600;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: start;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .dashboard-client-view {
+  display: grid;
+  gap: 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-bottom-grid {
+  gap: 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.owner-decision, .owner-client, .owner-team) {
+  padding-block: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-decision {
+  gap: 9px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-decision
+  strong {
+  line-height: 1.4;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-decision
+  small {
+  line-height: 1.4;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .owner-decision
+  .button {
+  padding-inline: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-summary {
+  margin: 12px 0 6px;
+  gap: 20px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-summary
+  > strong {
+  font-size: 23px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-summary
+  > strong
+  > span {
+  margin-top: 3px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-key {
+  margin-left: 0;
+  gap: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-scroll {
+  overflow: hidden;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 200px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-chart-note {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-table-scroll {
+  max-height: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .portfolio-table
+  :is(th, td) {
+  padding: 10px 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .report-context {
+  font-size: 11px;
+  color: var(--glass-muted);
+  border-top: 1px solid var(--glass-line);
+  padding-top: 6px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .report-context
+  summary {
+  cursor: pointer;
+  padding: 8px 0;
+  min-height: 32px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .report-context
+  .owner-data-note {
+  margin: 8px 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-layout {
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.role-primary, .role-secondary) {
+  gap: 12px;
+  min-width: 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.role-primary, .role-secondary):empty {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-layout[data-view="work"] {
+  grid-template-columns: 1fr;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-layout[data-view="updates"] {
+  display: block;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-layout[data-view="updates"]
+  .role-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.role-record, .role-action) {
+  padding: 10px 0;
+  gap: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-record
+  :is(strong, small),
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-action
+  :is(strong, small) {
+  line-height: 1.45;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .role-timer {
+  padding: 12px 16px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.workspace-disclosure, .template-deliverables) {
+  color: var(--glass-ink);
+  font-size: 13px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-disclosure {
+  padding: 0 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  background: var(--glass-chrome);
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-disclosure
+  > summary {
+  padding: 12px 0;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 600;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .workspace-disclosure
+  > :not(summary) {
+  margin-block: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .profile-preferences
+  > :not(summary) {
+  margin-block: 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .template-deliverables
+  > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  color: var(--glass-accent);
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-summary {
+  gap: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-summary
+  > div {
+  padding: 12px 14px;
+  min-height: 70px;
+  border-radius: 16px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-summary
+  strong {
+  font-size: 21px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-toolbar {
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-board-caption {
+  margin: 0;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-board {
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-lane-head {
+  padding: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-lane-body {
+  padding: 8px;
+  gap: 8px;
+  min-height: 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-work-card {
+  padding: 10px;
+  gap: 6px;
+  border-radius: 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-work-title {
+  font-size: 13px;
+  line-height: 1.35;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-card-reference {
+  gap: 6px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-card-reference
+  > span {
+  font-size: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-card-assignee {
+  margin-top: 2px;
+  padding-top: 6px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-card-assignee
+  .avatar {
+  width: 22px;
+  height: 22px;
+  font-size: 9px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .board-stage-selector {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .collection-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 0;
+  color: var(--glass-muted);
+  font-size: 11px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .collection-pagination
+  > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .collection-pagination
+  .icon-button {
+  width: 34px;
+  min-height: 34px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-lane
+  .collection-pagination {
+  padding: 8px;
+  border-top: 1px solid var(--glass-line);
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-lane
+  .collection-pagination
+  > span {
+  flex-basis: 100%;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-lane
+  .collection-pagination
+  > div {
+  justify-content: space-between;
+  width: 100%;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-client-row {
+  padding: 10px 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-client-list
+  .collection-pagination {
+  padding: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-intro {
+  min-height: 0;
+  padding: 14px 18px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-intro
+  h2 {
+  font-size: 18px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-icon {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.ops-template-grid, .assistant-directory-grid, .tools-grid) {
+  gap: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-card {
+  padding: 16px;
+  gap: 8px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-visual {
+  display: none;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .ops-template-card
+  p {
+  margin: 0;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .assistant-directory-card
+  > img {
+  height: 64px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .assistant-directory-body {
+  padding: 14px;
+  gap: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .assistant-directory-body
+  > p {
+  margin: 0;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .tool-card {
+  padding: 16px;
+  min-height: 190px;
+  gap: 8px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .tool-card
+  p {
+  margin: 0;
+  line-height: 1.5;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .profile-card {
+  padding: 16px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .profile-avatar {
+  margin-block: 4px 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .profile-form
+  .form {
+  gap: 14px;
+  padding: 16px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .form
+  textarea {
+  min-height: 80px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .form
+  .field {
+  gap: 6px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.time-roster-grid, .time-entries) {
+  gap: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .time-entry-row {
+  padding: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .time-start-panel {
+  padding: 16px;
+  gap: 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .time-summary
+  > div {
+  padding: 10px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .time-rules {
+  margin-top: 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .table-toolbar {
+  padding: 12px 14px;
+  min-height: 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .pagination {
+  padding: 10px 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .table-page-size {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--glass-muted);
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .table-page-size
+  select {
+  width: 60px;
+  min-height: 36px;
+  padding: 5px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .pagination
+  > span {
+  margin-left: auto;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.billing-summary, .document-summary) {
+  margin: 0;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  :is(.billing-summary, .document-summary)
+  > div {
+  min-height: 70px;
+  padding: 12px 14px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .calendar-intro {
+  margin-bottom: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .nexus-calendar
+  .fc
+  .fc-daygrid-day-frame {
+  min-height: 64px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .nexus-calendar
+  .fc
+  .fc-toolbar {
+  margin-bottom: 12px;
+}
+:root[data-design="ios-glass"][data-density="compact"][data-appearance]
+  body
+  .app-shell
+  .calendar-note {
+  padding: 10px;
+}
+@container portfolio (width < 700px) {
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .dashboard-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 901px) {
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .sidebar-brand {
+    min-height: 76px;
+    padding-block: 16px 10px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .workspace-chip {
+    margin-bottom: 10px;
+    padding: 7px 10px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .sidebar
+    .nav-link {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .sidebar
+    .nav-label {
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 1100px) {
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-card-reference {
+    display: block;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-card-reference
+    > span {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-board {
+    grid-template-columns: 1fr;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-lane[data-active="false"] {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .board-stage-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--glass-muted);
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .board-stage-selector
+    select {
+    flex: 1;
+    min-height: 44px;
+    min-width: 0;
+    border: 1px solid var(--glass-control-line);
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: var(--glass-input);
+    color: var(--glass-ink);
+    font: inherit;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-lane
+    .collection-pagination
+    > span {
+    flex-basis: auto;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-lane
+    .collection-pagination
+    > div {
+    width: auto;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-card-reference {
+    display: flex;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-card-reference
+    > span {
+    display: inline;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-work-card {
+    gap: 5px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-card-assignee {
+    padding-top: 5px;
+  }
+}
+@media (max-width: 700px) {
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .content {
+    padding: 14px 12px 20px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .topbar {
+    margin-top: 8px;
+    top: 8px;
+    min-height: 56px;
+    padding: 6px 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-dashboard {
+    gap: 10px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    :is(.section-head, .owner-heading) {
+    align-items: start;
+    gap: 10px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    :is(.section-head h1, .owner-heading h1) {
+    font-size: 24px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-heading
+    p {
+    font-size: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-heading
+    .button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-dashboard
+    .owner-metric {
+    min-height: 112px;
+    padding: 10px 12px;
+    border-radius: 17px;
+    gap: 5px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-metric
+    > strong {
+    font-size: clamp(1.2rem, 5.2vw, 1.65rem);
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-metric
+    > span {
+    font-size: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-metric
+    > small {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-metric
+    > svg {
+    width: 12px;
+    height: 12px;
+    right: 8px;
+    bottom: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .workspace-views {
+    width: 100%;
+    border-radius: 16px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .dashboard-summary-grid
+    > .portfolio-activity {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .workspace-views
+    button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--glass-line);
+    border-radius: 14px;
+    background: var(--glass-surface);
+    color: var(--glass-ink);
+    cursor: pointer;
+    font: inherit;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-filter-toggle
+    span {
+    margin-left: auto;
+    color: var(--glass-muted);
+    font-size: 11px;
+    text-align: right;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-filter-toggle
+    strong {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .report-filter-content[data-expanded="false"] {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .report-filter-content[data-expanded="true"] {
+    margin-top: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-filter-controls
+    :is(select, .button, .owner-active-range, .owner-date-info) {
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .owner-live-status {
+    font-size: 11px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    :is(.owner-panel, .calendar-panel, .calendar-upcoming) {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    :is(
+      .dashboard-summary-grid,
+      .role-layout,
+      .role-layout[data-view="updates"] .role-secondary,
+      .owner-bottom-grid
+    ) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .role-action {
+    flex-wrap: wrap;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .role-action
+    > div {
+    flex: 1 1 160px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .role-record {
+    flex-wrap: wrap;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .role-record
+    > div {
+    flex: 1 1 140px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .role-action
+    .button {
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-summary {
+    gap: 8px;
+    margin: 0;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-summary
+    > div {
+    min-height: 62px;
+    padding: 10px;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-summary
+    strong {
+    font-size: 19px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-toolbar {
+    padding: 10px;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-select {
+    flex: 1 1 125px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-board-caption {
+    font-size: 11px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .ops-board-caption
+    > span:last-child {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .collection-pagination {
+    padding: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .collection-pagination
+    .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-table-sort {
+    padding: 0 12px 8px;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-table-sort
+    select {
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-list {
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-card {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    border-radius: 16px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-heading {
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-heading
+    strong {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-facts {
+    grid-column: 1;
+    display: flex;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    align-self: center;
+    flex-wrap: wrap;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-facts
+    dt {
+    font-size: 11px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-facts
+    dd {
+    font-size: 12px;
+    margin: 3px 0 0;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-card
+    .view-request-button {
+    grid-column: 2;
+    align-self: end;
+    width: auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .mobile-request-card
+    > :is(
+      .button:not(.view-request-button),
+      .file-card-actions,
+      .payment-card-actions
+    ) {
+    grid-column: 1 / -1;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .pagination {
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .pagination
+    > span {
+    margin: 0;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .pagination
+    > div {
+    margin-left: auto;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .table-page-size
+    select {
+    min-height: 44px;
+    width: 54px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    :is(.assistant-directory-card, .ops-template-card, .tool-card) {
+    min-height: 0;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-card {
+    display: block;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-card
+    > img {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-body {
+    padding: 14px;
+    gap: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-body
+    > p {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-foot {
+    margin-top: 4px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .assistant-directory-foot
+    .button {
+    min-height: 44px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .tool-card {
+    padding: 14px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .tool-card
+    > div {
+    margin-bottom: 0;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .tool-card
+    h2 {
+    margin-block: 2px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .tool-card
+    p {
+    font-size: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .profile-layout {
+    gap: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .profile-card {
+    padding: 14px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .profile-card
+    .profile-meta {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .profile-form
+    .form {
+    padding: 14px;
+    gap: 12px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .nexus-calendar
+    .fc
+    .fc-daygrid-day-frame {
+    min-height: 48px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .nexus-calendar
+    .calendar-intro
+    p {
+    display: none;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .nexus-calendar
+    .fc
+    .fc-toolbar {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .nexus-calendar
+    .fc
+    .fc-toolbar-title {
+    font-size: 16px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .calendar-note {
+    padding: 8px;
+  }
+  :root[data-design="ios-glass"][data-density="compact"][data-appearance]
+    body
+    .app-shell
+    .time-entry-row {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  :root[data-density="compact"] .auth-story {
+    padding: 24px 20px 12px;
+    min-height: 0;
+    gap: 18px;
+  }
+  :root[data-density="compact"] .auth-copy h1 {
+    font-size: 2rem;
+  }
+  :root[data-density="compact"] .auth-copy > p {
+    margin-block: 10px 0;
+    font-size: 13px;
+  }
+  :root[data-density="compact"] .auth-workflow,
+  :root[data-density="compact"] .auth-story > footer {
+    display: none;
+  }
+  :root[data-density="compact"] .auth-form-side {
+    padding: 8px 16px 20px;
+    gap: 12px;
+  }
+  :root[data-density="compact"] .auth-form {
+    padding: 20px;
+  }
+  :root[data-density="compact"] .auth-form h2 {
+    font-size: 24px;
+  }
+  :root[data-density="compact"] .auth-form > p {
+    margin-block: 8px 16px;
+  }
+  :root[data-density="compact"] .demo-logins {
+    gap: 8px;
+  }
+  :root[data-density="compact"] .demo-login {
+    padding: 12px;
+  }
+}
+
+:root[data-density="compact"]
+  .owner-dashboard
+  > .portfolio-activity
+  .portfolio-chart {
+  height: 240px;
+}
+:root[data-density="compact"] .collection-pagination select,
+:root[data-density="compact"] .pagination select {
+  width: 58px;
+  min-height: 36px;
+  border: 1px solid var(--glass-control-line);
+  border-radius: 10px;
+  background: var(--glass-input);
+  color: var(--glass-ink);
+  padding: 6px;
+  font: inherit;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  :root[data-density="compact"] .collection-pagination select,
+  :root[data-density="compact"] .pagination select {
+    min-height: 44px;
+  }
+}
+
+:root[data-density="compact"] .mobile-client-picker {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root[data-density="compact"] .mobile-client-picker {
+    display: grid;
+    gap: 6px;
+    color: var(--glass-muted);
+    font-size: 12px;
+  }
+  :root[data-density="compact"] .mobile-client-picker select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-control-line);
+    background: var(--glass-input);
+    color: var(--glass-ink);
+    font: inherit;
+  }
+  :root[data-density="compact"] .ops-directory .ops-client-list {
+    display: none;
+  }
+}
+:root[data-density="compact"][data-appearance="light"] .avatar.small {
+  color: #493475;
+  background: #eee8fb;
+}
+
+@container portfolio (width < 700px) {
+  :root[data-density="compact"] .app-shell .portfolio-dashboard .owner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

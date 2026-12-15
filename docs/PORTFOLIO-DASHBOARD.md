@@ -4,7 +4,7 @@ Nexora (formerly NexusVA) is an existing workspace for clients, virtual assistan
 
 This revision extends [the original repository](https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis). It is an improvement to an existing application, rather than a claim that the whole application was newly built for this case study. Its analytical work covers metric definitions, grouping, consistent filters, record reconciliation and readable presentation. The implementation uses React, TypeScript, CSS and Vitest. It is not a Power BI report or a SQL data pipeline.
 
-Revision 1.3.4.13 added an iOS-inspired glass design across all three workspaces, with frosted navigation, rounded controls and readable chart/table surfaces. Revision 1.3.4.14 adds the [relay logo](BRAND.md) and matching light/dark wordmarks. Revision 1.3.4.12 supplied the larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
+Revision 1.3.4.13 added an iOS-inspired glass design across all three workspaces, with frosted navigation, rounded controls and readable chart/table surfaces. Revision 1.3.4.14 adds the [relay logo](BRAND.md) and matching light/dark wordmarks. Revision 1.3.4.15 separates reports into focused views and paginates large collections to reduce scrolling, with [before/after measurements](../VALIDATION-1.3.4.15.md). Revision 1.3.4.12 supplied the larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
 
 ## The decision the dashboard supports
 
@@ -30,7 +30,7 @@ The current Nexora screenshots use illustrative data captured on December 16, 20
 | Client results | Group the included created requests, due requests, submitted deliveries and payments by the request's client ID | Each measure keeps its own date rule; it is not one fixed group of requests |
 | Attendance | Recorded work segments overlapping the period; client filtering retains entries linked to that client's requests | Browser activity is not proof of productivity; corrections are excluded from these period hours |
 
-The activity chart uses at most twelve contiguous calendar intervals. Every included event belongs to exactly one interval, including the first and last day. Zero-count intervals are retained. Both series share a zero-based count axis. A View data button exposes the interval values in a table. Created and delivered totals should not be divided to calculate a completion rate: deliveries may relate to requests created before the range.
+Open Activity for the full activity chart, or Clients for the sortable client report. Desktop Summary also includes a compact activity chart. The activity chart uses at most twelve contiguous calendar intervals. Every included event belongs to exactly one interval, including the first and last day. Zero-count intervals are retained. Both series share a zero-based count axis. A View data button exposes the interval values in a table. Created and delivered totals should not be divided to calculate a completion rate: deliveries may relate to requests created before the range.
 
 For client filtering, request IDs link requests to payments and attendance. Filtering occurs before the report is calculated, so the summary, breakdown and detail drawers use the same records. The client table retains request owners whose profile is missing under “Unknown client.” Payment records without a matching request are excluded by the existing report rules. In production, excluded records should also feed a separate data-quality queue; this revision does not add that queue.
 
@@ -56,15 +56,15 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Review it in five minutes
 
-1. Follow the setup in [the revision notes](../REVISION-1.3.4.14.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
-2. Read the date and comparison labels. Open View data to inspect the chart intervals and compare the delivered total with the delivery card.
-3. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
+1. Follow the setup in [the revision notes](../REVISION-1.3.4.15.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
+2. Read the date and comparison labels. Choose Activity, then open View data to inspect the chart intervals and compare the delivered total with the delivery card.
+3. Choose the Clients dashboard view. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
 4. Export CSV. Read its Client filter line and select a row type before reconciling totals. Clear the client filter and confirm the workspace total returns.
 5. Try custom dates with no activity, then return to the original range. Resize to mobile, open navigation and switch to Requests and back. Try the appearance switch and keyboard navigation.
 
 ## Validation and next steps
 
-[The validation record](../VALIDATION-1.3.4.13.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
+[The validation record](../VALIDATION-1.3.4.15.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
 
 A realistic next stage is to add server-managed status history, invoice due dates and cost records, then reconcile the dashboard against accounting and request exports with a named business owner. Those additions would support historical backlog, payment aging and contribution analysis. After that, test whether administrators can correctly identify the highest-priority overdue requests and reconcile a client payment total in under two minutes. Record the baseline and follow-up task times, errors and sample size before claiming an improvement.
 

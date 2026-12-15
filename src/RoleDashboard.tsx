@@ -11,7 +11,7 @@ import {
   Square,
   ShieldCheck,
 } from "lucide-react";
-import { Badge, Field, Modal } from "./components";
+import { Badge, Field, Modal, DashboardViews } from "./components";
 import {
   RoleDateFilter,
   readRoleSelection,
@@ -92,6 +92,7 @@ export function RoleDashboard({
   );
   const [now, setNow] = useState(() => new Date());
   const [detail, setDetail] = useState<Detail>(null);
+  const [view, setView] = useState<"priorities" | "work" | "updates">("priorities");
   const [exported, setExported] = useState("");
   const [stopping, setStopping] = useState(false);
   const [summary, setSummary] = useState("");
@@ -435,7 +436,7 @@ export function RoleDashboard({
           )}
         </button>
       </div>
-      {staff && (
+      {staff && (report.current || !available) && (
         <section
           className="role-timer owner-panel"
           aria-label="Current timer status"
@@ -520,8 +521,7 @@ export function RoleDashboard({
         staff={staff}
       />
       <div className="owner-live-status" role="status">
-        Summary for {roleRangeLabel(range)} · Current actions and all open work
-        stay visible below. {exported}
+        {roleRangeLabel(range)} · Current actions include all dates. {exported}
       </div>
       <section
         className="owner-metrics"
@@ -553,9 +553,14 @@ export function RoleDashboard({
           ),
         )}
       </section>
-      <div className="role-layout">
+      <DashboardViews value={view} onChange={setView} views={[
+        { id: "priorities", label: "Priorities" },
+        { id: "work", label: "My work" },
+        { id: "updates", label: "Updates" },
+      ]} />
+      <div className="role-layout" data-view={view}>
         <div className="role-primary">
-          {!staff && (
+          {!staff && view === "priorities" && (
             <section className="owner-panel">
               <div className="owner-panel-head">
                 <div>
@@ -570,7 +575,7 @@ export function RoleDashboard({
                     dates.
                   </p>
                 </div>
-                {report.currentActions.length > 3 && (
+                {report.currentActions.length > 2 && (
                   <button
                     className="text-button"
                     onClick={() => setDetail("actions")}
@@ -579,10 +584,10 @@ export function RoleDashboard({
                   </button>
                 )}
               </div>
-              {actionRows(report.currentActions, 3)}
+              {actionRows(report.currentActions, 2)}
             </section>
           )}
-          <section className="owner-panel">
+          {(view === "work" || (staff && view === "priorities")) && <section className="owner-panel">
             <div className="owner-panel-head">
               <div>
                 <h2>{staff ? "Your work queue" : "All active work"}</h2>
@@ -601,10 +606,10 @@ export function RoleDashboard({
               report.currentActive.filter(
                 (t) => !staff || t.status !== "In review",
               ),
-              5,
+              view === "priorities" ? 2 : 4,
             )}
-          </section>
-          {staff && (
+          </section>}
+          {staff && view === "work" && (
             <section className="owner-panel">
               <div className="owner-panel-head">
                 <div>
@@ -630,7 +635,7 @@ export function RoleDashboard({
           )}
         </div>
         <aside className="role-secondary">
-          {staff && (
+          {staff && view === "updates" && (
             <section
               className="owner-panel role-attendance-status"
               aria-label="Read-only attendance status"
@@ -657,7 +662,7 @@ export function RoleDashboard({
               </small>
             </section>
           )}
-          <section className="owner-panel">
+          {view !== "work" && <section className="owner-panel">
             <div className="owner-panel-head">
               <div>
                 <h2>Next appointment</h2>
@@ -688,8 +693,8 @@ export function RoleDashboard({
             ) : (
               <p className="role-empty">No upcoming appointments.</p>
             )}
-          </section>
-          {!staff && (
+          </section>}
+          {!staff && view === "updates" && (
             <section className="owner-panel">
               <div className="owner-panel-head">
                 <div>
@@ -710,6 +715,7 @@ export function RoleDashboard({
           )}
         </aside>
       </div>
+      <details className="report-context"><summary>Data & report notes</summary>
       <p className="owner-data-note">
         {mode === "demo"
           ? "Sample records · Payments simulated · Browser-local tracking"
@@ -719,6 +725,7 @@ export function RoleDashboard({
           <Download size={12} /> Export this period
         </button>
       </p>
+      </details>
       {detail && (
         <Modal
           variant="drawer"

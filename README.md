@@ -1,12 +1,16 @@
 # Nexora — Operations Dashboard Portfolio
 
-The **Nexora Admin workspace** makes delivery performance and recorded payments easier to investigate using shared filters, charts and traceable records. It extends the existing NexusVA application. **Revision 1.3.4.14 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
+The **Nexora Admin workspace** makes delivery performance and recorded payments easier to investigate using shared filters, charts and traceable records. It extends the existing NexusVA application. **Revision 1.3.4.15 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
 
 ![Admin dashboard with date filters and request activity](docs/images/ios-glass-admin-light.png)
 
-The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. Revision 1.3.4.14 applies an iOS-inspired glass design across Admin, Client and Assistant pages: floating navigation, frosted chrome, rounded controls and readable data surfaces. The new relay logo uses interlocking ribbons with matching light/dark wordmarks. [Download the logo assets](docs/BRAND.md). Existing workflows and calculations are retained. [View dark mode](docs/images/ios-glass-admin-dark.png), [mobile](docs/images/ios-glass-admin-mobile.png), [Client](docs/images/ios-glass-client.png) and [Assistant](docs/images/ios-glass-assistant.png) examples.
+The dashboard combines shared filters, traceable payment records, delivery activity and client performance in an iOS-inspired glass workspace. Revision 1.3.4.15 replaces the long overview with focused Summary, Activity, Clients and Team views. Client and Assistant overviews separate Priorities, My work and Updates. Mobile filters expand when needed; large collections use pagination and direct page selection.
 
-**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.14.md) and [validation](VALIDATION-1.3.4.13.md) for scope and checks.
+The Admin overview's checked height fell from about 2,985px to 900px on desktop and from 4,226px to 921px on mobile at a 900px viewport height. The full archive remains searchable. These are layout measurements using synthetic records, not a measured business outcome. See [the comparison and test limits](VALIDATION-1.3.4.15.md).
+
+[View dark mode](docs/images/ios-glass-admin-dark.png), [mobile](docs/images/ios-glass-admin-mobile.png), [Client](docs/images/ios-glass-client.png) and [Assistant](docs/images/ios-glass-assistant.png) examples. The [relay logo and vector assets](docs/BRAND.md) are included.
+
+**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.15.md) and [validation](VALIDATION-1.3.4.15.md) for scope and checks.
 
 ## Run locally
 
@@ -19,15 +23,15 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5194/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
+Open **http://127.0.0.1:5195/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
 
 ## What to explore
 
 - Choose a date range and inspect the displayed comparison dates.
-- Open **View data** to read the activity chart's underlying intervals.
-- Sort client results and select a client to filter the entire report.
+- Choose **Activity**, then **View data** to read the chart's underlying intervals.
+- Choose the **Clients** dashboard view, sort results and select a client to filter the report.
 - Open a payment card, then export CSV and reconcile the payment rows.
-- Try mobile navigation, keyboard controls and light/dark mode.
+- Try mobile navigation, expanded filters, direct page selection and light/dark mode.
 
 ![Client delivery risk and payment breakdown](docs/images/ios-glass-client-performance.png)
 
@@ -48,7 +52,7 @@ The committed CSVs use a fixed December 16, 2026 snapshot. The live demo is anch
 
 ## Checks and limits
 
-`npm run check` runs the test suite, TypeScript checks and development build. The [glass-design review](VALIDATION-1.3.4.13.md) covered 33 light-mode role/page combinations, 15 dark-mode combinations, forms, menus and dialogs, plus widths from 320 to 1440px. The [logo revision](REVISION-1.3.4.14.md) rechecked sign-in, all role sidebars, light/dark switching and narrow mobile navigation. All 112 existing tests pass. Earlier reporting checks include client/CSV reconciliation, reversed and empty date ranges and sorting. See the validation record for exact observations and the existing bundle-size warning.
+`npm run check` runs the test suite, TypeScript checks and development build. All 112 existing tests pass. The current review checks role pages, responsive layouts, focused dashboard views, filter scope, archived-record access, native disclosures and pagination. See the [validation record](VALIDATION-1.3.4.15.md) for measured heights, actual observations and the existing bundle-size warning. Earlier reporting checks include client/CSV reconciliation, reversed and empty date ranges and sorting.
 
 Metrics describe accessible records using their stated date rules. Current statuses do not recreate historical snapshots. Payments do not measure profit; attendance signals do not prove productivity. Connected production reporting was not tested or deployed in this revision. Screenshots are illustrative and do not establish business results.
 

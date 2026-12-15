@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { Avatar, Badge, Empty, SectionHead } from "./components";
+import { Avatar, Badge, Empty, SectionHead, PagedRecords } from "./components";
 import { companyName } from "./brand-config";
 import { mode } from "./data";
 import { money } from "./types";
@@ -106,6 +106,7 @@ export function WorkBoard({
   const [filter, setFilter] = useState<WorkFilter>("All work");
   const [clientId, setClientId] = useState("");
   const [assignment, setAssignment] = useState("");
+  const [stage, setStage] = useState<string>("In progress");
   const tickets = workForActor(state, actor);
   const clients = state.profiles.filter(
     (p) => p.role === "client" && tickets.some((t) => t.clientId === p.id),
@@ -259,12 +260,18 @@ export function WorkBoard({
           </button>
         )}
       </div>
+      <label className="board-stage-selector">
+        <span>Work stage</span>
+        <select aria-label="Work stage" value={stage} onChange={e => setStage(e.target.value)}>
+          {workStatuses.map(status => <option key={status} value={status}>{statusLabel(status)} ({filtered.filter(t => t.status === status).length})</option>)}
+        </select>
+      </label>
       <div className="ops-board-caption">
         <span>
           {filtered.length} {filtered.length === 1 ? "request" : "requests"}
           {hasFilters ? " matching your filters" : " in view"}
         </span>
-        <span>Open a request to take its next step.</span>
+        <span>Four requests per stage · Search covers all records.</span>
       </div>
       {filtered.length === 0 ? (
         <div className="ops-empty-panel">
@@ -292,6 +299,7 @@ export function WorkBoard({
             return (
               <section
                 className={`ops-lane ${statusClass(status)}`}
+                data-active={stage === status}
                 key={status}
                 aria-label={`${statusLabel(status)} requests`}
               >
@@ -300,9 +308,10 @@ export function WorkBoard({
                   <h2>{statusLabel(status)}</h2>
                   <span className="ops-lane-count">{rows.length}</span>
                 </header>
-                <div className="ops-lane-body">
-                  {rows.length ? (
-                    rows.map((ticket) => (
+                <PagedRecords key={`${status}:${query}:${filter}:${clientId}:${assignment}`} items={rows} label={`${statusLabel(status)} requests`} mobilePageSize={3}>
+                  {pageRows => <div className="ops-lane-body">
+                  {pageRows.length ? (
+                    pageRows.map((ticket) => (
                       <WorkCard
                         key={ticket.id}
                         ticket={ticket}
@@ -313,13 +322,16 @@ export function WorkBoard({
                   ) : (
                     <p className="ops-lane-empty">No requests in this stage.</p>
                   )}
-                </div>
+                </div>}
+                </PagedRecords>
               </section>
             );
           })}
         </div>
       )}
       {actor.role === "admin" && (
+        <details className="workspace-disclosure">
+        <summary>Assistant workload</summary>
         <section className="ops-team-section" aria-label="Assistant workload">
           <div className="ops-subheading">
             <h2>Assistant workload</h2>
@@ -357,6 +369,7 @@ export function WorkBoard({
               })}
           </div>
         </section>
+        </details>
       )}
       <p className="ops-footnote">
         This board uses the existing request workflow. Status changes happen
@@ -477,11 +490,17 @@ export function ClientDirectory({
       </div>
       {selected ? (
         <div className="ops-directory">
+          <label className="mobile-client-picker"><span>Client account</span>
+            <select aria-label="Client account" value={selected.profile.id} onChange={event => setSelectedId(event.target.value)}>
+              {visible.map(account => <option key={account.profile.id} value={account.profile.id}>{companyName(account.profile.company) || account.profile.name}</option>)}
+            </select>
+          </label>
           <aside className="ops-client-list" aria-label="Client accounts">
             <div className="ops-list-title">
               {visible.length} {visible.length === 1 ? "client" : "clients"}
             </div>
-            {visible.map((account) => (
+            <PagedRecords key={`${query}:${filter}`} items={visible} label="Client accounts">
+            {accountPage => <>{accountPage.map((account) => (
               <button
                 key={account.profile.id}
                 aria-pressed={selected.profile.id === account.profile.id}
@@ -502,7 +521,8 @@ export function ClientDirectory({
                 </span>
                 <ArrowUpRight size={15} />
               </button>
-            ))}
+            ))}</>}
+            </PagedRecords>
           </aside>
           <section
             className="ops-client-detail"
@@ -570,35 +590,14 @@ export function ClientDirectory({
               <h3>Request history</h3>
               <span>{selected.tickets.length} total</span>
             </div>
-            <div className="ops-account-requests">
-              {selected.tickets.length ? (
-                [...selected.tickets]
-                  .sort(
-                    (a, b) =>
-                      b.createdAt.localeCompare(a.createdAt) ||
-                      b.number - a.number,
-                  )
-                  .map((ticket) => (
-                    <button
-                      key={ticket.id}
-                      className="ops-account-request"
-                      onClick={() => onOpenTicket(ticket.id)}
-                    >
-                      <span className="ops-account-request-title">
-                        <small>#{ticket.number}</small>
-                        <strong>{ticket.title}</strong>
-                        <span>Due {shortDate(ticket.dueDate)}</span>
-                      </span>
-                      <Badge>{ticket.status}</Badge>
-                      <ArrowUpRight size={16} />
-                    </button>
-                  ))
-              ) : (
-                <p className="ops-inline-empty">
-                  This client has no requests yet.
-                </p>
-              )}
-            </div>
+            <PagedRecords key={selected.profile.id} items={[...selected.tickets].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.number - a.number)} label="Client request history" pageSize={4} mobilePageSize={3}>
+              {historyPage => <div className="ops-account-requests">
+                {historyPage.length ? historyPage.map(ticket => <button key={ticket.id} className="ops-account-request" onClick={() => onOpenTicket(ticket.id)}>
+                  <span className="ops-account-request-title"><small>#{ticket.number}</small><strong>{ticket.title}</strong><span>Due {shortDate(ticket.dueDate)}</span></span>
+                  <Badge>{ticket.status}</Badge><ArrowUpRight size={16} />
+                </button>) : <p className="ops-inline-empty">This client has no requests yet.</p>}
+              </div>}
+            </PagedRecords>
             <p className="ops-footnote">
               {mode === "demo"
                 ? "Payment figures are simulated records in this local demo."
@@ -710,8 +709,9 @@ export function ServiceTemplates({ onUse }: { onUse: (id: string) => void }) {
         <span>No request is created until you submit the form.</span>
       </div>
       {filtered.length ? (
-        <div className="ops-template-grid">
-          {filtered.map((template, index) => (
+        <PagedRecords key={`${query}:${category}`} items={filtered} label="Request templates" mobilePageSize={2}>
+        {pageTemplates => <div className="ops-template-grid">
+          {pageTemplates.map((template, index) => (
             <article className="ops-template-card" key={template.id}>
               <img
                 src={`/service-visuals/${["administrative", "marketing", "design", "support", "research", "workspace"][requestTemplates.indexOf(template)]}.svg`}
@@ -721,7 +721,8 @@ export function ServiceTemplates({ onUse }: { onUse: (id: string) => void }) {
               <span className="ops-template-category">{template.category}</span>
               <h2>{template.title}</h2>
               <p>{template.summary}</p>
-              <h3>Suggested deliverables</h3>
+              <details className="template-deliverables">
+              <summary>Suggested deliverables</summary>
               <ul>
                 {template.deliverables.map((item) => (
                   <li key={item}>
@@ -730,6 +731,7 @@ export function ServiceTemplates({ onUse }: { onUse: (id: string) => void }) {
                   </li>
                 ))}
               </ul>
+              </details>
               <button
                 className="button secondary"
                 onClick={() => onUse(template.id)}
@@ -743,7 +745,8 @@ export function ServiceTemplates({ onUse }: { onUse: (id: string) => void }) {
               </span>
             </article>
           ))}
-        </div>
+        </div>}
+        </PagedRecords>
       ) : (
         <div className="ops-empty-panel">
           <Empty

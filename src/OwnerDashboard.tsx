@@ -9,7 +9,7 @@ import {
   Timer,
   Users,
 } from "lucide-react";
-import { Avatar, Badge, Modal, InlinePanel } from "./components";
+import { Avatar, Badge, Modal, InlinePanel, DashboardViews, ReportFilters, PagedRecords } from "./components";
 import {
   buildOwnerReport,
   comparison,
@@ -111,6 +111,7 @@ export function OwnerDashboard({
   const [now, setNow] = useState(() => new Date());
   const [exported, setExported] = useState("");
   const [clientId, setClientId] = useState("");
+  const [view, setView] = useState<"summary" | "activity" | "clients" | "team">("summary");
   const heading = useRef<HTMLHeadingElement>(null);
   const clientOptions = useMemo(() => {
     const ids = new Set(state.tickets.map((t) => t.clientId));
@@ -241,7 +242,7 @@ export function OwnerDashboard({
       <p className="owner-empty">{empty}</p>
     );
   const issueRows = (all = false) =>
-    (all ? report.issues : report.issues.slice(0, 3)).map((issue) => (
+    (all ? report.issues : report.issues.slice(0, 2)).map((issue) => (
       <div className="owner-decision" key={issue.id}>
         <span
           className={`owner-dot ${issue.severity === 0 ? "danger" : "warning"}`}
@@ -512,17 +513,10 @@ export function OwnerDashboard({
           <p>Follow delivery performance. Focus on the work that needs you.</p>
         </div>
         <span className="owner-mode">
-          {mode === "demo" ? "Demo workspace" : "Connected workspace"}
+          {mode === "demo" ? "Synthetic demo" : "Connected workspace"}
         </span>
       </div>
-      {mode === "demo" && state.portfolioDemo && (
-        <p className="owner-data-note">
-          Synthetic practice dataset ·{" "}
-          {state.portfolioDemo.addedRequests.toLocaleString()} additional
-          requests across 365 days · Sample generated{" "}
-          {formatDay(localDay(new Date(state.portfolioDemo.anchor)))}
-        </p>
-      )}
+      <ReportFilters summary={`${clientName} · ${compactRangeLabel(selection.range)}`}>
       <section className="owner-filters" aria-label="Dashboard date filters">
         <div className="owner-filter-controls">
           <label className="portfolio-client-filter">
@@ -591,6 +585,7 @@ export function OwnerDashboard({
           </button>
         </div>
       </section>
+      </ReportFilters>
       {custom && (
         <InlinePanel
           title="Custom report dates"
@@ -692,9 +687,7 @@ export function OwnerDashboard({
       )}
 
       <div role="status" className="owner-live-status">
-        {clientName} · Showing {report.due.length} requests due,{" "}
-        {report.paid.length} payments marked paid and {report.delivered.length}{" "}
-        deliveries in this period.
+        {clientName} · {compactRangeLabel(selection.range)}.
         {clientId && (
           <>
             {" "}
@@ -703,7 +696,7 @@ export function OwnerDashboard({
             </button>
           </>
         )}
-        {compare && <> Comparing with {rangeLabel(priorRange)}. </>}
+        {compare && <> Previous: {rangeLabel(priorRange)}. </>}
         {exported && " " + exported}
       </div>
       <div className="owner-metrics">
@@ -721,17 +714,13 @@ export function OwnerDashboard({
           </button>
         ))}
       </div>
-      <DashboardActivity state={scoped.state} report={report} />
-      <DashboardClients
-        state={scoped.state}
-        report={report}
-        onClient={(id) => {
-          chooseClient(id);
-          heading.current?.focus();
-          heading.current?.scrollIntoView({ block: "start" });
-        }}
-      />
-      <div className="owner-top-grid">
+      <DashboardViews value={view} onChange={setView} views={[
+        { id: "summary", label: "Summary" },
+        { id: "activity", label: "Activity" },
+        { id: "clients", label: "Clients" },
+        { id: "team", label: "Team" },
+      ]} />
+      {view === "summary" && <div className="dashboard-summary-grid">
         <section className="owner-panel">
           <div className="owner-panel-head">
             <div>
@@ -760,6 +749,19 @@ export function OwnerDashboard({
             )}
           </div>
         </section>
+        <DashboardActivity state={scoped.state} report={report} />
+      </div>}
+      {view === "activity" && <DashboardActivity state={scoped.state} report={report} />}
+      {view === "clients" && <div className="dashboard-client-view">
+      <DashboardClients
+        state={scoped.state}
+        report={report}
+        onClient={(id) => {
+          chooseClient(id);
+          heading.current?.focus();
+          heading.current?.scrollIntoView({ block: "start" });
+        }}
+      />
         <section className="owner-panel">
           <div className="owner-panel-head">
             <div>
@@ -786,7 +788,8 @@ export function OwnerDashboard({
             <p className="owner-empty">No client issues in this period.</p>
           )}
         </section>
-      </div>
+      </div>}
+      {view === "team" && <>
       <div className="owner-bottom-grid">
         <section className="owner-panel">
           <div className="owner-panel-head">
@@ -860,7 +863,7 @@ export function OwnerDashboard({
             <Users size={19} />
           </div>
           {report.team.length ? (
-            report.team.map((m, i) => (
+            <PagedRecords items={report.team} pageSize={6} label="Team workload">{teamPage => teamPage.map((m, i) => (
               <button
                 className="owner-team"
                 key={m.profile.id}
@@ -884,7 +887,7 @@ export function OwnerDashboard({
                 <strong>{m.tickets.length}</strong>
                 <ArrowUpRight size={15} />
               </button>
-            ))
+            ))}</PagedRecords>
           ) : (
             <p className="owner-empty">No active VAs in this workspace.</p>
           )}
@@ -919,6 +922,17 @@ export function OwnerDashboard({
           <Clock3 size={15} /> Review attendance
         </button>
       </section>
+      </>}
+      <details className="report-context">
+        <summary>Data & report notes</summary>
+      {mode === "demo" && state.portfolioDemo && (
+        <p className="owner-data-note">
+          Synthetic practice dataset ·{" "}
+          {state.portfolioDemo.addedRequests.toLocaleString()} additional
+          requests across 365 days · Sample generated{" "}
+          {formatDay(localDay(new Date(state.portfolioDemo.anchor)))}
+        </p>
+      )}
       <p className="owner-data-note">
         {mode === "demo"
           ? "Local demo records · Payments are simulated · No live payment provider connected"
@@ -927,6 +941,7 @@ export function OwnerDashboard({
         incomplete · Statuses checked{" "}
         {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
       </p>
+      </details>
       {detail && (
         <Modal
           variant="drawer"

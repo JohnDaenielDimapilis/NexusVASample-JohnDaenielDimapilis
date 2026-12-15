@@ -3,6 +3,13 @@
 Versions describe the application source. A release does not deploy the app.
 Payments remain simulated throughout Prototype 1.
 
+## Test Version 1.3.4.15 - 2026-12-16
+
+- Split long dashboards into focused views while retaining shared metric/date/client rules and the glass design.
+- Paginated the board archive, attendance, client history, client reporting, assistants and templates; added mobile stage/client pickers and direct page selection.
+- Added expandable mobile filters and native disclosures, compact spacing, responsive chart geometry and table row-count controls.
+- Kept saved preferences in form submissions and preserved page selection during refreshes of the same records. Local preview uses port 5195; see the measured validation notes.
+
 ## Test Version 1.3.4.14 - 2026-12-16
 
 - Replaced the logo with the Nexora relay symbol and new light/dark wordmarks across sign-in, role navigation, privacy header and browser icons.
