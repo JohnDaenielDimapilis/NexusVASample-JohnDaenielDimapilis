@@ -156,7 +156,7 @@ export function RoleDashboard({
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `NexusVA-${staff ? "VA" : "client"}-${range.start}-to-${range.end}.csv`;
+    a.download = `Nexora-${staff ? "VA" : "client"}-${range.start}-to-${range.end}.csv`;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setExported(`Exported ${roleRangeLabel(range)}.`);

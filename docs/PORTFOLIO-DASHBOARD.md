@@ -1,6 +1,6 @@
-# NexusVA: turning an operations summary into an explorable report
+# Nexora: turning an operations summary into an explorable report
 
-NexusVA is an existing workspace for clients, virtual assistants and an administrator. Its Admin overview already showed payment totals, delivery performance, workload and requests needing attention. The portfolio problem was to help a reviewer move from a total to a pattern, then to the records behind it, without losing track of the date rules.
+Nexora (formerly NexusVA) is an existing workspace for clients, virtual assistants and an administrator. Its Admin overview already showed payment totals, delivery performance, workload and requests needing attention. The portfolio problem was to help a reviewer move from a total to a pattern, then to the records behind it, without losing track of the date rules.
 
 This revision extends [the original repository](https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis). It is an improvement to an existing application, rather than a claim that the whole application was newly built for this case study. Its analytical work covers metric definitions, grouping, consistent filters, record reconciliation and readable presentation. The implementation uses React, TypeScript, CSS and Vitest. It is not a Power BI report or a SQL data pipeline.
 
@@ -12,7 +12,7 @@ An administrator needs to know whether requests and deliveries are occurring at 
 
 Compare with the [original dashboard](images/dashboard-before.png), or see the [desktop dark appearance](images/dashboard-dark.png).
 
-The screenshots use illustrative data captured on December 15, 2026. The desktop before-and-after images both use December 1–31 for comparison of the interface. That full month is incomplete at the capture date. New users start with Month to date, and can choose other periods. The mobile and dark-mode examples show Month to date. Sample dates are generated relative to the first opening of a fresh demo; saved browser workspaces are not reset automatically, so a later opening can produce different totals.
+The current Nexora screenshots use illustrative data captured on December 16, 2026. The original Nexus screenshot and the numerical reconciliation below were captured on December 15 in revision 1.3.4.10; their original assets remain in Git history at commit fbb215b. The original desktop image uses December 1–31; the rebranded desktop uses month to date. Different capture dates and filters can change the displayed totals. New users start with Month to date, and can choose other periods. The current mobile and dark-mode examples also show Month to date. Sample dates are generated relative to the first opening of a fresh demo; saved browser workspaces are not reset automatically, so a later opening can produce different totals.
 
 ## What each number means
 
@@ -34,7 +34,7 @@ For client filtering, request IDs link requests to payments and attendance. Filt
 
 ## An example interpretation, with evidence
 
-In the December 1–15 demo view checked during validation, the workspace recorded $2,665 across seven Paid records and six submitted deliveries, five of which were on time. Selecting Studio North changed the payment total to $1,410 across four records: $350, $480, $400 and $180. The payment drawer and downloaded CSV showed those same four records. The filtered activity view contained eight created requests and three submitted deliveries. The CSV contained eight `request_created` rows, three `delivery` rows and four `request` rows selected by due date.
+In the December 1–15 demo view checked during the original revision 1.3.4.10 validation, the workspace recorded $2,665 across seven Paid records and six submitted deliveries, five of which were on time. Selecting Studio North changed the payment total to $1,410 across four records: $350, $480, $400 and $180. The payment drawer and downloaded CSV showed those same four records. The filtered activity view contained eight created requests and three submitted deliveries. The CSV contained eight `request_created` rows, three `delivery` rows and four `request` rows selected by due date.
 
 Those different request counts are expected because the date rules differ. A request can be created in one period and due in another. Each CSV row type describes a separate view of the underlying records. A request can appear in more than one row type; filter by `type` before counting or summing. The amount column contains payment amounts, request budgets or attendance hours according to row type, and must not be summed across all types.
 
@@ -54,7 +54,7 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Review it in five minutes
 
-1. Follow the setup in [the revision notes](../REVISION-1.3.4.10.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
+1. Follow the setup in [the revision notes](../REVISION-1.3.4.11.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
 2. Read the date and comparison labels. Open View data to inspect the chart intervals and compare the delivered total with the delivery card.
 3. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
 4. Export CSV. Read its Client filter line and select a row type before reconciling totals. Clear the client filter and confirm the workspace total returns.
@@ -62,8 +62,8 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Validation and next steps
 
-[The validation record](../VALIDATION-1.3.4.10.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
+[The validation record](../VALIDATION-1.3.4.11.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
 
 A realistic next stage is to add server-managed status history, invoice due dates and cost records, then reconcile the dashboard against accounting and request exports with a named business owner. Those additions would support historical backlog, payment aging and contribution analysis. After that, test whether administrators can correctly identify the highest-priority overdue requests and reconcile a client payment total in under two minutes. Record the baseline and follow-up task times, errors and sample size before claiming an improvement.
 
-An accurate portfolio description is: “Extended an existing NexusVA Admin dashboard with shared client filtering, delivery activity charts, sortable client reporting and reconciled CSV exports. Defined each metric's date rules, tested boundary cases and checked responsive interactions using synthetic workspace records.”
+An accurate portfolio description is: “Extended an existing Nexora Admin dashboard with shared client filtering, delivery activity charts, sortable client reporting and reconciled CSV exports. Defined each metric's date rules, tested boundary cases and checked responsive interactions using synthetic workspace records.”

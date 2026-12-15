@@ -101,7 +101,7 @@
 :root[data-design="neumorphism"] .app-shell .sidebar .nav-count { background:var(--theme-accent-soft) !important; color:var(--theme-accent) !important; border:1px solid var(--neu-edge); }
 :root[data-design="neumorphism"] .app-shell .topbar { background:var(--neu-base) !important; border-bottom:1px solid var(--neu-edge) !important; color:var(--theme-text); box-shadow:0 3px 9px color-mix(in srgb,var(--neu-dark),transparent 35%); }
 :root[data-design="neumorphism"] .app-shell .topbar :is(.breadcrumbs,.breadcrumbs strong,.account-button,.mode-label) { color:var(--theme-text) !important; }
-:root[data-design="neumorphism"][data-appearance="light"] :is(.sidebar-logo img,.auth-story .brand img) { filter:brightness(0) saturate(100%) invert(16%) sepia(24%) saturate(2020%) hue-rotate(226deg) brightness(92%) contrast(96%); }
+:root[data-design="neumorphism"][data-appearance="light"] :is(.sidebar-logo img,.auth-story .brand img,.privacy-workspace > header img) { filter:brightness(0) saturate(100%) invert(16%) sepia(24%) saturate(2020%) hue-rotate(226deg) brightness(92%) contrast(96%); }
 :root[data-design="neumorphism"] :is(.sidebar-logo span,.auth-story .brand span) { color:var(--theme-muted) !important; }
 
 /* Tabs and selected list items are recessed; status is never conveyed by depth alone. */

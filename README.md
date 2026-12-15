@@ -1,25 +1,25 @@
-# NexusVA — Operations Dashboard Portfolio
+# Nexora — Operations Dashboard Portfolio
 
-An extension of the existing NexusVA Admin workspace, focused on explaining delivery performance and recorded payments through shared filters, chart data and traceable records. **Revision 1.3.4.10 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
+The existing NexusVA Admin workspace, now branded **Nexora**, focused on explaining delivery performance and recorded payments through shared filters, chart data and traceable records. **Revision 1.3.4.11 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
 
 ![Admin dashboard with date filters and request activity](docs/images/dashboard-desktop.png)
 
 The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. The Client and VA workspaces retain their existing workflows.
 
-**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.10.md) and [validation](VALIDATION-1.3.4.10.md) for scope and checks.
+**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.11.md) and [validation](VALIDATION-1.3.4.11.md) for scope and checks.
 
 ## Run locally
 
 Install Node.js **22.18 or later**, then:
 
 ```powershell
-git clone --branch portfolio/dashboard-v1.3.4.10 https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis.git nexusva-dashboard
-cd nexusva-dashboard
+git clone --branch portfolio/dashboard-v1.3.4.10 https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis.git nexora-dashboard
+cd nexora-dashboard
 npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5190/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexus VA.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
+Open **http://127.0.0.1:5191/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
 
 ## What to explore
 

@@ -19,14 +19,14 @@ export function createReportingDemo(now = new Date()): Workspace {
       id: "55555555-5555-4555-8555-555555555555",
       name: "Jamie Santos",
       company: "Brightwell Co.",
-      email: "jamie@demo.nexusva.test",
+      email: "jamie@demo.nexora.test",
     },
     {
       ...state.profiles[0],
       id: "66666666-6666-4666-8666-666666666666",
       name: "Taylor Reed",
       company: "Northstar Co.",
-      email: "taylor@demo.nexusva.test",
+      email: "taylor@demo.nexora.test",
     },
   ];
   state.profiles.push(...clients);

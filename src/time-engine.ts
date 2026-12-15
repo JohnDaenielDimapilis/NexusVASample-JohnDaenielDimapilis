@@ -109,7 +109,7 @@ export function reconcileEntry(entry: TimeEntry, now: number) {
     if (end >= idleAt) {
       segment(entry, end, "unverified");
       entry.status = "Paused";
-      flag(entry, "No recent NexusVA interaction");
+      flag(entry, "No recent Nexora interaction");
     }
   } else segment(entry, end, "unverified");
   if (now >= entry.scheduledEnd) {

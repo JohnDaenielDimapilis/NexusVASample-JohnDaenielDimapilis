@@ -1,4 +1,6 @@
-export const brand = { name: "Nexus VA" };
+export const brand = { name: "Nexora" };
 export function companyName(value: string) {
-  return value === "Nexus Virtual Executives" ? brand.name : value;
+  return ["Nexus Virtual Executives", "Nexus VA", "NexusVA"].includes(value)
+    ? brand.name
+    : value;
 }

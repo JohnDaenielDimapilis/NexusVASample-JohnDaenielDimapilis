@@ -289,7 +289,7 @@ export function roleReportCsv(
 ) {
   const rows: unknown[][] = [
     [
-      "NexusVA role dashboard",
+      "Nexora role dashboard",
       actor.role,
       report.range.start,
       report.range.end,

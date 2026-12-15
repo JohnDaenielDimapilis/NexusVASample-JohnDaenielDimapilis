@@ -334,7 +334,7 @@ function csvCell(value: unknown) {
 }
 export function reportCsv(report: OwnerReport, client = "All clients") {
   const rows: unknown[][] = [
-    ["NexusVA owner report", report.range.start, report.range.end],
+    ["Nexora owner report", report.range.start, report.range.end],
     ["Client filter", client],
     [
       "Status reflects current records; demo payments are simulated; attendance is local; corrections excluded from period hours",

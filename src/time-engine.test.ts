@@ -131,7 +131,7 @@ describe("Automatic time accounting", () => {
       work: 300,
       unverified: 30,
     });
-    expect(store.entries[0].flags).toContain("No recent NexusVA interaction");
+    expect(store.entries[0].flags).toContain("No recent Nexora interaction");
   });
   it("does not treat admin observation as a worker heartbeat", () => {
     const { start, act, admin } = fixture();
@@ -214,7 +214,7 @@ describe("Time review and corrections", () => {
       store,
       {
         type: "stop",
-        note: "Finished a client call outside NexusVA; see request handover.",
+        note: "Finished a client call outside Nexora; see request handover.",
       },
       630,
     );

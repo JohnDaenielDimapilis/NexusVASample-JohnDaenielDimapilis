@@ -68,10 +68,10 @@ export default function Auth({
         <a
           className="brand"
           href="#"
-          aria-label="Nexus Virtual Executives home"
+          aria-label="Nexora home"
         >
-          <img src="/nexus-wordmark-white.png" alt="Nexus" />
-          <span>VIRTUAL EXECUTIVES</span>
+          <img src="/nexora-wordmark.svg" alt="Nexora" />
+          <span>OPERATIONS WORKSPACE</span>
         </a>
         <div className="auth-copy">
           <h1>
@@ -96,7 +96,7 @@ export default function Auth({
         <footer>
           <span>Client · Assistant · Admin</span>
           <span title={buildLabel}>
-            NexusVA Test Version 1.3.4.10 · {versionLabel}
+            Nexora Test Version 1.3.4.11 · {versionLabel}
           </span>
         </footer>
       </div>
@@ -105,7 +105,7 @@ export default function Auth({
           <span /> {environmentLabel} · {versionLabel}
         </span>
         <div className="auth-form">
-          <h2>{signup ? "Create your client account" : "Welcome to Nexus."}</h2>
+          <h2>{signup ? "Create your client account" : "Welcome to Nexora."}</h2>
           <p>
             {supabase
               ? "Sign in to pick up where you left off."
@@ -217,7 +217,7 @@ export default function Auth({
           </div>
         </div>
         <footer>
-          <span>© {new Date().getFullYear()} Nexus VA</span>
+          <span>© {new Date().getFullYear()} Nexora</span>
           <a href="/privacy-notice.html" target="_blank" rel="noreferrer">
             Privacy & review notice
           </a>

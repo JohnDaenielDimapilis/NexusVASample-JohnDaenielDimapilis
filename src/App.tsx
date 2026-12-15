@@ -577,7 +577,7 @@ export default function App() {
   if (loading)
     return (
       <div className="loading-screen">
-        <strong>Nexus VA</strong>
+        <strong>Nexora</strong>
         <span className="spinner" />
         Opening your workspace…
       </div>
@@ -606,7 +606,7 @@ export default function App() {
   if (!state || !actor)
     return (
       <div className="loading-screen">
-        <strong>Nexus VA</strong>
+        <strong>Nexora</strong>
         {loadError ? (
           <>
             <p>{loadError}</p>
@@ -744,7 +744,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "nexus-requests.csv";
+    link.download = "nexora-requests.csv";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -1212,13 +1212,13 @@ export default function App() {
         <a
           className="rail-brand"
           href="#"
-          aria-label="Nexus VA home"
+          aria-label="Nexora home"
           onClick={(e) => {
             e.preventDefault();
             navigate("Overview");
           }}
         >
-          <img src="/nexus-mark.png" alt="" />
+          <img src="/nexora-mark.svg" alt="" />
         </a>
         <div className="rail-divider" />
         {nav
@@ -1273,9 +1273,9 @@ export default function App() {
         aria-label="Workspace navigation"
       >
         <div className="sidebar-brand">
-          <div className="sidebar-logo" aria-label="Nexus Virtual Executives">
-            <img src="/nexus-wordmark-white.png" alt="Nexus" />
-            <span>VIRTUAL EXECUTIVES</span>
+          <div className="sidebar-logo" aria-label="Nexora">
+            <img src="/nexora-wordmark.svg" alt="Nexora" />
+            <span>OPERATIONS WORKSPACE</span>
           </div>
           <button
             className="icon-button mobile-close"
@@ -1371,7 +1371,7 @@ export default function App() {
             <div className="sidebar-foot" title={buildLabel}>
               <span className="online-dot" />
               {environmentShortLabel} · {mode === "demo" ? "Demo" : "Connected"}
-              <span title={buildLabel}>Test Version 1.3.4.10</span>
+              <span title={buildLabel}>Test Version 1.3.4.11</span>
             </div>
           </div>
         </div>
@@ -1525,7 +1525,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onBilling={() => navigate("Billing")}
                 onClients={() => navigate("Clients")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.10 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.11 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
           {page === "Overview" && ["client", "staff"].includes(actor.role) && (
@@ -1538,7 +1538,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onCreate={() => setDialog({ type: "request" })}
                 onBoard={() => navigate("Work board")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.10 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.11 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
 
@@ -1562,7 +1562,7 @@ export default function App() {
             <>
               <SectionHead
                 title="Find an assistant"
-                description="Explore active Nexus assistants by service and availability. Open a profile to learn more or book a call."
+                description="Explore active Nexora assistants by service and availability. Open a profile to learn more or book a call."
                 action={requestButton}
               />
               <div
@@ -1649,7 +1649,7 @@ export default function App() {
                               </span>
                             </div>
                           </div>
-                          <p>{profile.bio || "Nexus virtual assistant"}</p>
+                          <p>{profile.bio || "Nexora virtual assistant"}</p>
                           <div
                             className="assistant-skill-list"
                             aria-label={`${profile.name}'s services`}
@@ -2992,7 +2992,7 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <p>{profile.bio || "Nexus virtual assistant"}</p>
+                  <p>{profile.bio || "Nexora virtual assistant"}</p>
                   <h3>Services</h3>
                   <div className="assistant-skill-list">
                     {profile.skills.map((skill) => (

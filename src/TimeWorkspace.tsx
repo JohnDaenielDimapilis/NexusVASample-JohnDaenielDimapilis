@@ -269,7 +269,7 @@ function TimerControls({
         {entry.status === "Paused" && (
           <p className="time-alert">
             <AlertTriangle size={17} />
-            Tracking paused because recent NexusVA activity or connection could
+            Tracking paused because recent Nexora activity or connection could
             not be confirmed. Resume when ready; outside work can be explained
             after clock-out.
           </p>
@@ -313,7 +313,7 @@ function TimerControls({
           </button>
         </div>
         <p className="time-policy-note">
-          No NexusVA interaction for {entry.idleMinutes} minutes pauses the
+          No Nexora interaction for {entry.idleMinutes} minutes pauses the
           timer. Hidden tabs, sleep, or lost connection can produce unverified
           gaps. Resuming does not erase them.
         </p>
@@ -328,7 +328,7 @@ function TimerControls({
         </span>
         <h2>Start with the work you’re doing.</h2>
         <p>
-          Choose an assigned request. NexusVA records the clock-in time, saves
+          Choose an assigned request. Nexora records the clock-in time, saves
           the time entry, and clocks out at the planned end.
         </p>
       </div>
@@ -378,7 +378,7 @@ function TimerControls({
           <input type="checkbox" required />
           <span>
             I understand this records time and interaction timestamps inside
-            NexusVA. It cannot observe work in other apps.
+            Nexora. It cannot observe work in other apps.
           </span>
         </label>
         <button
@@ -765,7 +765,7 @@ function exportEntries(entries: TimeEntry[], state: Workspace, now: number) {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = `nexusva-time-${localDay()}.csv`;
+  link.download = `nexora-time-${localDay()}.csv`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

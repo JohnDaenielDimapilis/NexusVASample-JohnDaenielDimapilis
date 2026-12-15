@@ -199,7 +199,7 @@ export function OwnerDashboard({
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `NexusVA-owner-${clientId ? "client-" : "all-"}${selection.range.start}-to-${selection.range.end}.csv`;
+    link.download = `Nexora-owner-${clientId ? "client-" : "all-"}${selection.range.start}-to-${selection.range.end}.csv`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setExported(
@@ -459,7 +459,7 @@ export function OwnerDashboard({
     detailContent = (
       <>
         <p className="owner-detail-explainer">
-          Includes entries overlapping these dates. Hours count only NexusVA
+          Includes entries overlapping these dates. Hours count only Nexora
           work segments inside the period; corrections are excluded. Activity is
           an attendance signal, and completed work still needs review.
         </p>
@@ -899,7 +899,7 @@ export function OwnerDashboard({
           <small>
             {clientId &&
               "Only entries linked to this client's requests are included. "}
-            NexusVA activity is an attendance signal. Review deliverables to
+            Nexora activity is an attendance signal. Review deliverables to
             assess completed work.
           </small>
         </div>
