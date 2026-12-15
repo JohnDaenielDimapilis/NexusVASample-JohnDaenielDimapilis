@@ -4,7 +4,7 @@ Nexora (formerly NexusVA) is an existing workspace for clients, virtual assistan
 
 This revision extends [the original repository](https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis). It is an improvement to an existing application, rather than a claim that the whole application was newly built for this case study. Its analytical work covers metric definitions, grouping, consistent filters, record reconciliation and readable presentation. The implementation uses React, TypeScript, CSS and Vitest. It is not a Power BI report or a SQL data pipeline.
 
-Revision 1.3.4.13 adds an iOS-inspired glass design across all three workspaces, with frosted navigation, rounded controls and readable chart/table surfaces. The previous revision supplied the larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
+Revision 1.3.4.13 added an iOS-inspired glass design across all three workspaces, with frosted navigation, rounded controls and readable chart/table surfaces. Revision 1.3.4.14 adds the [relay logo](BRAND.md) and matching light/dark wordmarks. Revision 1.3.4.12 supplied the larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
 
 ## The decision the dashboard supports
 
@@ -56,7 +56,7 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Review it in five minutes
 
-1. Follow the setup in [the revision notes](../REVISION-1.3.4.13.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
+1. Follow the setup in [the revision notes](../REVISION-1.3.4.14.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
 2. Read the date and comparison labels. Open View data to inspect the chart intervals and compare the delivered total with the delivery card.
 3. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
 4. Export CSV. Read its Client filter line and select a row type before reconciling totals. Clear the client filter and confirm the workspace total returns.

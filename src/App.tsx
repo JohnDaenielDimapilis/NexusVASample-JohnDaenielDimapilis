@@ -1289,7 +1289,12 @@ export default function App() {
       >
         <div className="sidebar-brand">
           <div className="sidebar-logo" aria-label="Nexora">
-            <img src="/nexora-wordmark.svg" alt="Nexora" />
+            <img
+              src={appearance === "dark" ? "/nexora-wordmark-dark.svg" : "/nexora-wordmark.svg"}
+              width={287}
+              height={64}
+              alt="Nexora"
+            />
             <span>Operations workspace</span>
           </div>
           <button
@@ -1386,7 +1391,7 @@ export default function App() {
             <div className="sidebar-foot" title={buildLabel}>
               <span className="online-dot" />
               {environmentShortLabel} · {mode === "demo" ? "Demo" : "Connected"}
-              <span title={buildLabel}>Test Version 1.3.4.13</span>
+              <span title={buildLabel}>Test Version 1.3.4.14</span>
             </div>
           </div>
         </div>
@@ -1541,7 +1546,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onBilling={() => navigate("Billing")}
                 onClients={() => navigate("Clients")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.13 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.14 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
           {page === "Overview" && ["client", "staff"].includes(actor.role) && (
@@ -1554,7 +1559,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onCreate={() => setDialog({ type: "request" })}
                 onBoard={() => navigate("Work board")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.13 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.14 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
 

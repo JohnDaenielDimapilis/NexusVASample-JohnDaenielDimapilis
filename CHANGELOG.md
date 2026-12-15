@@ -3,6 +3,12 @@
 Versions describe the application source. A release does not deploy the app.
 Payments remain simulated throughout Prototype 1.
 
+## Test Version 1.3.4.14 - 2026-12-16
+
+- Replaced the logo with the Nexora relay symbol and new light/dark wordmarks across sign-in, role navigation, privacy header and browser icons.
+- Added vector/PNG downloads, ICO fallback, touch icon and brand usage notes. Removed the monochrome logo filter and checked mobile/theme behavior.
+- Retained the glass design and application behavior. Local preview uses port 5194.
+
 ## Test Version 1.3.4.13 - 2026-12-16
 
 - Redesigned Nexora with iOS-inspired frosted navigation, floating toolbar, system typography and rounded controls across all demo roles.

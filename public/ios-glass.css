@@ -241,14 +241,14 @@
   letter-spacing: 0.035em;
   color: var(--glass-muted);
 }
-:root[data-design="ios-glass"][data-appearance="light"]
+:root[data-design="ios-glass"][data-appearance]
   :is(
     .sidebar-logo img,
     .auth-story .brand img,
     .privacy-workspace > header img
   ) {
-  filter: brightness(0) saturate(100%) invert(14%) sepia(25%) saturate(1037%)
-    hue-rotate(181deg) brightness(88%) contrast(97%);
+  /* Preserve the relay symbol's colors; each theme has its own wordmark ink. */
+  filter: none;
 }
 :root[data-design="ios-glass"] .workspace-main {
   margin-left: 260px;

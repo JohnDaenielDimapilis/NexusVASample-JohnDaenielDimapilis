@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7560d4"/><text x="32" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="#fff">N</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Nexora relay symbol</title>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B8AFB"/><stop offset=".48" stop-color="#7659D5"/><stop offset="1" stop-color="#493297"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="46" y1="19" x2="28" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#C2F4EC"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#tile)"/>
+  <path d="M20 3H44C53.4 3 61 10.6 61 20V25C43 32 23 13 3 26V20C3 10.6 10.6 3 20 3Z" fill="#FFFFFF" opacity=".13"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="17.5" fill="none" stroke="#FFFFFF" stroke-opacity=".3"/>
+  <path d="M18 44V27C18 20 24 18 29 23L36 30" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 20V37C46 44 40 46 35 41L28 34" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

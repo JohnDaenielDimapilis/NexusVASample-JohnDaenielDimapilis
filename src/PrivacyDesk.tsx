@@ -1219,7 +1219,12 @@ export function PrivacyWorkspace({
   return (
     <div className="privacy-workspace">
       <header>
-        <img src="/nexora-wordmark.svg" alt="Nexora" />
+        <img
+          src={appearance === "dark" ? "/nexora-wordmark-dark.svg" : "/nexora-wordmark.svg"}
+          width={287}
+          height={64}
+          alt="Nexora"
+        />
         <span>{actor.role.replaceAll("_", " ")}</span>
         <AppearanceSwitch
           appearance={appearance}
