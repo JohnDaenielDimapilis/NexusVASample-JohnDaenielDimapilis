@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "timezone": "Asia/Manila",
+  "anchor": "2026-12-16T04:00:00.000Z",
+  "dataset": {
+    "version": "nexora-sample-2026-12-v1",
+    "anchor": "2026-12-16T04:00:00.000Z",
+    "addedRequests": 1200
+  },
+  "counts": {
+    "profiles": 37,
+    "requests": 1229,
+    "payments": 2409,
+    "messages": 796,
+    "appointments": 151,
+    "documents": 1155,
+    "audit_events": 1206,
+    "attendance_entries": 594,
+    "attendance_segments": 879
+  },
+  "browserStorageBytes": 4496434,
+  "earliestRequest": "2025-12-16T02:45:00.000Z",
+  "latestRequest": "2026-12-15T06:45:00.000Z"
+}

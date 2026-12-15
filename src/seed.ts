@@ -1,19 +1,21 @@
 import type { Workspace, Profile, Ticket } from "./types";
 import { categories } from "./types";
-const at = (days: number, hour = 10) => {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, 0, 0, 0);
-  return d.toISOString();
-};
-const day = (days: number) => at(days).slice(0, 10);
+import { localDay } from "./operations";
 export const demoIds = {
   client: "11111111-1111-4111-8111-111111111111",
   staff: "22222222-2222-4222-8222-222222222222",
   admin: "33333333-3333-4333-8333-333333333333",
   secondStaff: "44444444-4444-4444-8444-444444444444",
 };
-export function createSeed(): Workspace {
+export function createSeed(now = new Date()): Workspace {
+  const at = (days: number, hour = 10) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() + days);
+    d.setHours(hour, 0, 0, 0);
+    if (days <= 0 && +d > +now) return now.toISOString();
+    return d.toISOString();
+  };
+  const day = (days: number) => localDay(new Date(at(days)));
   const profiles: Profile[] = [
     {
       id: demoIds.client,
@@ -137,6 +139,7 @@ export function createSeed(): Workspace {
       id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa5",
       number: 1038,
       title: "Brand presentation refresh",
+      createdAt: at(-5),
       description:
         "Refresh our company presentation with the updated brand guidelines and a consistent visual style.",
       category: "Design & creative",
@@ -208,8 +211,9 @@ export function createSeed(): Workspace {
         amount: t.budget,
         description: t.title,
         status: t.number === 1040 ? "Verified" : "Paid",
-        createdAt: at(-3),
-        paidAt: t.number === 1040 ? null : at(-2),
+        createdAt: t.number === 1038 ? at(-4) : at(-3),
+        paidAt:
+          t.number === 1040 ? null : t.number === 1038 ? at(-3, 9) : at(-2),
       })),
     appointments: [
       {

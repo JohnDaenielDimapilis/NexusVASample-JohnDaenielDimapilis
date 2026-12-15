@@ -459,9 +459,9 @@ export function OwnerDashboard({
     detailContent = (
       <>
         <p className="owner-detail-explainer">
-          Includes entries overlapping these dates. Hours count only Nexora
-          work segments inside the period; corrections are excluded. Activity is
-          an attendance signal, and completed work still needs review.
+          Includes entries overlapping these dates. Hours count only Nexora work
+          segments inside the period; corrections are excluded. Activity is an
+          attendance signal, and completed work still needs review.
         </p>
         {!tracking.enabled ? (
           <p className="owner-empty">
@@ -515,6 +515,14 @@ export function OwnerDashboard({
           {mode === "demo" ? "Demo workspace" : "Connected workspace"}
         </span>
       </div>
+      {mode === "demo" && state.portfolioDemo && (
+        <p className="owner-data-note">
+          Synthetic practice dataset ·{" "}
+          {state.portfolioDemo.addedRequests.toLocaleString()} additional
+          requests across 365 days · Sample generated{" "}
+          {formatDay(localDay(new Date(state.portfolioDemo.anchor)))}
+        </p>
+      )}
       <section className="owner-filters" aria-label="Dashboard date filters">
         <div className="owner-filter-controls">
           <label className="portfolio-client-filter">

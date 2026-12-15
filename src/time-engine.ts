@@ -39,6 +39,7 @@ export interface TimeAudit {
   text: string;
 }
 export interface TimeStore {
+  portfolioDemoVersion?: string;
   entries: TimeEntry[];
   audit: TimeAudit[];
   idleMinutes: number;

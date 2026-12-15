@@ -1,7 +1,7 @@
 {
   "name": "nexora-workspace",
   "private": true,
-  "version": "1.3.4-11",
+  "version": "1.3.4-12",
   "type": "module",
   "scripts": {
     "dev": "vite --mode development --host 127.0.0.1",
@@ -13,7 +13,8 @@
     "preview:dev": "vite preview --mode development --host 127.0.0.1 --port 4174 --strictPort",
     "test": "vitest run",
     "check": "npm test && npm run build:dev",
-    "format": "prettier --write src tests config index.html vite.config.ts tsconfig.json package.json README.md CHANGELOG.md docs/WORKFLOW.md .github/**/*.yml .github/**/*.md supabase/functions/**/*.ts"
+    "format": "prettier --write src tests config index.html vite.config.ts tsconfig.json package.json README.md CHANGELOG.md docs/WORKFLOW.md .github/**/*.yml .github/**/*.md supabase/functions/**/*.ts",
+    "demo:export": "node scripts/export-demo-data.mjs"
   },
   "engines": {
     "node": ">=22.18.0"
@@ -41,5 +42,5 @@
     "vite": "^7.1.7",
     "vitest": "^5.0.5"
   },
-  "displayVersion": "1.3.4.11"
+  "displayVersion": "1.3.4.12"
 }

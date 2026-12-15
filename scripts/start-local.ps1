@@ -1,12 +1,12 @@
 $ErrorActionPreference = 'Stop'
 $taskProjectPath = Split-Path -Parent $PSScriptRoot
-$taskUrl = 'http://127.0.0.1:5191/'
-$taskListener = Get-NetTCPConnection -LocalPort 5191 -State Listen -ErrorAction SilentlyContinue
+$taskUrl = 'http://127.0.0.1:5192/'
+$taskListener = Get-NetTCPConnection -LocalPort 5192 -State Listen -ErrorAction SilentlyContinue
 
 if ($taskListener) {
     $taskExistingResponse = Invoke-WebRequest -Uri $taskUrl -UseBasicParsing -TimeoutSec 5
-    if (-not $taskExistingResponse.Content.Contains('Nexora Test Version 1.3.4.11')) {
-        throw 'Port 5191 is already used by another application.'
+    if (-not $taskExistingResponse.Content.Contains('Nexora Test Version 1.3.4.12')) {
+        throw 'Port 5192 is already used by another application.'
     }
     Write-Output "Nexora is already running: $taskUrl"
     exit 0
@@ -40,7 +40,7 @@ for ($taskAttempt = 0; $taskAttempt -lt 20; $taskAttempt++) {
     }
     try {
         $taskResponse = Invoke-WebRequest -Uri $taskUrl -UseBasicParsing -TimeoutSec 1
-        if ($taskResponse.StatusCode -eq 200 -and $taskResponse.Content.Contains('Nexora Test Version 1.3.4.11')) {
+        if ($taskResponse.StatusCode -eq 200 -and $taskResponse.Content.Contains('Nexora Test Version 1.3.4.12')) {
             Write-Output "Nexora is running in the background: $taskUrl"
             exit 0
         }

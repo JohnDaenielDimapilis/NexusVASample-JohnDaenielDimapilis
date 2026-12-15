@@ -3,8 +3,8 @@ import { mode } from "./data";
 import type { Profile, Workspace } from "./types";
 import { applyTimeAction, emptyTimeStore } from "./time-engine";
 import type { TimeAction, TimeStore } from "./time-engine";
+import { DEMO_TIME_KEY as KEY } from "./demo-storage";
 
-const KEY = "nexusva.time.v1.3.4.1";
 const EVENT = "nexusva-time-change";
 function readTime(): TimeStore {
   const raw = localStorage.getItem(KEY);

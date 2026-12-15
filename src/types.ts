@@ -109,6 +109,7 @@ export interface Audit {
   createdAt: string;
 }
 export interface Workspace {
+  portfolioDemo?: { version: string; anchor: string; addedRequests: number };
   profiles: Profile[];
   tickets: Ticket[];
   messages: Message[];

@@ -1,12 +1,12 @@
 # Nexora — Operations Dashboard Portfolio
 
-The existing NexusVA Admin workspace, now branded **Nexora**, focused on explaining delivery performance and recorded payments through shared filters, chart data and traceable records. **Revision 1.3.4.11 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
+The **Nexora Admin workspace** makes delivery performance and recorded payments easier to investigate using shared filters, charts and traceable records. It extends the existing NexusVA application. **Revision 1.3.4.12 uses synthetic demo data and simulated payments. No real business improvement is claimed.**
 
 ![Admin dashboard with date filters and request activity](docs/images/dashboard-desktop.png)
 
 The dashboard adds a request-and-delivery activity chart, a sortable client performance table and a client filter that applies to cards, detail drawers, workload, attendance and CSV exports. New users start with Month to date. Comparison dates and metric definitions remain visible or available beside the report. The Client and VA workspaces retain their existing workflows.
 
-**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.11.md) and [validation](VALIDATION-1.3.4.11.md) for scope and checks.
+**Read the [portfolio case study](docs/PORTFOLIO-DASHBOARD.md)** for the business question, metric definitions, sample interpretation, design choices and a five-minute review walkthrough. See [revision notes](REVISION-1.3.4.12.md) and [validation](VALIDATION-1.3.4.12.md) for scope and checks.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5191/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
+Open **http://127.0.0.1:5192/** and choose **Admin workspace**. On Windows, you can instead open **Open Nexora.cmd** after installing dependencies. No credentials are needed for the local demo. Sample dates are created when a fresh demo first opens; saved workspace records are retained in that browser.
 
 ## What to explore
 
@@ -33,9 +33,22 @@ Open **http://127.0.0.1:5191/** and choose **Admin workspace**. On Windows, you 
 
 The implementation uses **React 19, TypeScript, Vite, CSS and Vitest**, with an SVG chart and no added runtime chart library. This project demonstrates application reporting and dashboard design; it does not claim a SQL pipeline or a Power BI implementation.
 
+## Data for SQL, Excel and Power BI
+
+A fresh demo now contains **1,229 requests, 24 clients, 12 assistants and 2,409 payment records**, with a year of sample history, messages, appointments and historical attendance. Records are generated once and retained. Existing demos receive the additional records without resetting their saved work; the app keeps a backup before upgrading them.
+
+Use the [nine CSV files and data dictionary](data/demo/README.md) for analysis outside the app. They contain **8,456 synthetic rows**, including attendance work, break and unverified segments. The guide explains the joins, import types, assumptions and practice questions. [Starter SQL queries](data/demo/starter_analysis.sql) cover payments, client totals, delivery rates and time segments.
+
+```powershell
+npm run demo:export
+python scripts/validate_demo_data.py
+```
+
+The committed CSVs use a fixed December 16, 2026 snapshot. The live demo is anchored at first load, so exact figures may differ. No real client data is included.
+
 ## Checks and limits
 
-`npm run check` runs the test suite, TypeScript checks and development build. Validation covers 107 passing tests, client/CSV reconciliation, reversed and empty date ranges, sorting, responsive layouts and mobile navigation. See the validation record for exact observations and the existing bundle-size warning.
+`npm run check` runs the test suite, TypeScript checks and development build. Validation covers 112 passing tests, client/CSV reconciliation, reversed and empty date ranges, sorting, responsive layouts and mobile navigation. See the validation record for exact observations and the existing bundle-size warning.
 
 Metrics describe accessible records using their stated date rules. Current statuses do not recreate historical snapshots. Payments do not measure profit; attendance signals do not prove productivity. Connected production reporting was not tested or deployed in this revision. Screenshots are illustrative and do not establish business results.
 

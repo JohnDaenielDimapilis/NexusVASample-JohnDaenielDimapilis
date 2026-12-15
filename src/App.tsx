@@ -1371,7 +1371,7 @@ export default function App() {
             <div className="sidebar-foot" title={buildLabel}>
               <span className="online-dot" />
               {environmentShortLabel} · {mode === "demo" ? "Demo" : "Connected"}
-              <span title={buildLabel}>Test Version 1.3.4.11</span>
+              <span title={buildLabel}>Test Version 1.3.4.12</span>
             </div>
           </div>
         </div>
@@ -1525,7 +1525,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onBilling={() => navigate("Billing")}
                 onClients={() => navigate("Clients")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.11 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.12 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
           {page === "Overview" && ["client", "staff"].includes(actor.role) && (
@@ -1538,7 +1538,7 @@ export default function App() {
                 onTime={() => navigate("Time & attendance")}
                 onCreate={() => setDialog({ type: "request" })}
                 onBoard={() => navigate("Work board")} />
-              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.11 · {versionLabel} · {environmentLabel}</span></div>
+              <div className="workspace-footer"><span>{brand.name}</span><span title={buildLabel}>Test Version 1.3.4.12 · {versionLabel} · {environmentLabel}</span></div>
             </>
           )}
 

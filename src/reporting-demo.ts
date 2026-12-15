@@ -1,11 +1,11 @@
 import { createSeed, demoIds } from "./seed";
 import { localDay } from "./operations";
 import type { Ticket, Workspace } from "./types";
+import { addPortfolioDataset, sampleOutput } from "./portfolio-demo";
 
-// A fresh demo gets dates across three months so filters have meaningful records.
-// Saved workspaces are never reset or enriched automatically.
+// Retain the original walkthrough, then append the larger synthetic dataset.
 export function createReportingDemo(now = new Date()): Workspace {
-  const state = createSeed();
+  const state = createSeed(now);
   const at = (offset: number, hour = 10) => {
     const d = new Date(now);
     d.setDate(d.getDate() + offset);
@@ -89,5 +89,25 @@ export function createReportingDemo(now = new Date()): Workspace {
         paidAt: completed || i === 2 ? at(offset - 3) : null,
       });
   });
-  return state;
+  // Fresh walkthrough deliveries also need a downloadable sample output.
+  for (const ticket of state.tickets.filter(
+    (t) => t.id.startsWith("report-demo-") && t.deliveredAt && t.assigneeId,
+  )) {
+    const name = `Sample-output-NX-${ticket.number}.txt`;
+    state.documents.push({
+      id: `report-output-${ticket.id}`,
+      ownerId: ticket.assigneeId!,
+      ticketId: ticket.id,
+      name,
+      size: new TextEncoder().encode(sampleOutput({ name })).length,
+      type: "text/plain",
+      path: `portfolio-output/${ticket.id}`,
+      createdAt: new Date(
+        Date.parse(ticket.deliveredAt!) - 3_600_000,
+      ).toISOString(),
+      reviewed: ticket.status === "Completed",
+      isOutput: true,
+    });
+  }
+  return addPortfolioDataset(state, now);
 }

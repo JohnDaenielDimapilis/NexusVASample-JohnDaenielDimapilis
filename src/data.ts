@@ -3,7 +3,8 @@ import type { Session } from "@supabase/supabase-js";
 import type { Command, Document, Profile, Role, Workspace } from "./types";
 import { applyCommand, uid } from "./domain";
 import { demoIds } from "./seed";
-import { createReportingDemo } from "./reporting-demo";
+import { prepareDemoStorage, DEMO_DATA_KEY as DATA_KEY } from "./demo-storage";
+import { sampleOutput } from "./portfolio-demo";
 import { appConfig } from "./app-config";
 
 export const mode = appConfig.dataMode;
@@ -11,7 +12,6 @@ export const supabase =
   mode === "supabase"
     ? createClient(appConfig.supabaseUrl, appConfig.supabaseAnonKey)
     : null;
-const DATA_KEY = "nexus-va-prototype-v1";
 const SESSION_KEY = "nexus-va-session-v1";
 export interface Identity {
   id: string;
@@ -38,9 +38,7 @@ export async function logout() {
 }
 export async function loadWorkspace(): Promise<Workspace> {
   if (!supabase) {
-    const raw = localStorage.getItem(DATA_KEY);
-    const full: Workspace = raw ? JSON.parse(raw) : createReportingDemo();
-    if (!raw) localStorage.setItem(DATA_KEY, JSON.stringify(full));
+    const full = prepareDemoStorage(localStorage);
     const identity = getDemoIdentity();
     if (!identity) return full;
     const actor = full.profiles.find((profile) => profile.id === identity.id);
@@ -157,8 +155,7 @@ export async function runCommand(actorId: string, command: Command) {
     if (error) throw new Error(error.message);
   } else {
     const mutate = async () => {
-      const raw = localStorage.getItem(DATA_KEY);
-      const full: Workspace = raw ? JSON.parse(raw) : createReportingDemo();
+      const full = prepareDemoStorage(localStorage);
       const state = applyCommand(full, actorId, command);
       localStorage.setItem(DATA_KEY, JSON.stringify(state));
     };
@@ -276,7 +273,9 @@ export async function downloadFile(document: Document) {
       .download(document.path);
     if (error) throw error;
     blob = data;
-  } else if (document.path.startsWith("seed-"))
+  } else if (document.path.startsWith("portfolio-output/"))
+    blob = new Blob([sampleOutput(document)], { type: "text/plain" });
+  else if (document.path.startsWith("seed-"))
     blob = new Blob(
       [
         document.path === "seed-content"
@@ -293,4 +292,3 @@ export async function downloadFile(document: Document) {
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
-

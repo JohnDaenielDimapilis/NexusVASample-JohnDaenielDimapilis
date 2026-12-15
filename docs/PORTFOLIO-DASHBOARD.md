@@ -4,6 +4,8 @@ Nexora (formerly NexusVA) is an existing workspace for clients, virtual assistan
 
 This revision extends [the original repository](https://github.com/JohnDaenielDimapilis/NexusVASample-JohnDaenielDimapilis). It is an improvement to an existing application, rather than a claim that the whole application was newly built for this case study. Its analytical work covers metric definitions, grouping, consistent filters, record reconciliation and readable presentation. The implementation uses React, TypeScript, CSS and Vitest. It is not a Power BI report or a SQL data pipeline.
 
+The current revision adds a larger practice dataset: a fresh demo has 1,229 requests across a year, 24 clients, 12 assistants and 2,409 payment records. [Nine CSV files](../data/demo/README.md) provide 8,456 synthetic rows for SQL, Excel or Power BI work, with starter queries and independent integrity checks. Existing saved demos receive additive records and retain their edits and backups. Current screenshots use this expanded dataset; the smaller numerical reconciliation example later in this paper remains explicitly historical.
+
 ## The decision the dashboard supports
 
 An administrator needs to know whether requests and deliveries are occurring at similar times, which clients have unfinished work past its due date, and which records explain a payment total. The activity chart shows requests created and deliveries submitted over the chosen dates. The client table puts delivery risk, on-time submission results and recorded payments side by side. A client selection applies to every overview panel, detail drawer and exported report.
@@ -54,7 +56,7 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Review it in five minutes
 
-1. Follow the setup in [the revision notes](../REVISION-1.3.4.11.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
+1. Follow the setup in [the revision notes](../REVISION-1.3.4.12.md) and choose Admin workspace. Start with Month to date; if a saved workspace has no recent records, choose a range covering its sample dates.
 2. Read the date and comparison labels. Open View data to inspect the chart intervals and compare the delivered total with the delivery card.
 3. Sort the client table by payments, then choose a client. Confirm the selection above the cards and open Payments marked paid to inspect the underlying records.
 4. Export CSV. Read its Client filter line and select a row type before reconciling totals. Clear the client filter and confirm the workspace total returns.
@@ -62,7 +64,7 @@ The client table supports sorting by client, created count, due count, overdue c
 
 ## Validation and next steps
 
-[The validation record](../VALIDATION-1.3.4.11.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
+[The validation record](../VALIDATION-1.3.4.12.md) lists the automated and browser checks. No new runtime chart dependency was added. The local launcher, tests, type checking and development build were checked. Connected production reporting was not tested or deployed.
 
 A realistic next stage is to add server-managed status history, invoice due dates and cost records, then reconcile the dashboard against accounting and request exports with a named business owner. Those additions would support historical backlog, payment aging and contribution analysis. After that, test whether administrators can correctly identify the highest-priority overdue requests and reconcile a client payment total in under two minutes. Record the baseline and follow-up task times, errors and sample size before claiming an improvement.
 
